@@ -78,14 +78,17 @@ data class BookmarksUiState(
     val suggestedUiState: UiState<List<BookmarkUiModel>> = UiState.None,
 )
 
+/** Danh sách hiển thị: bookmark gợi ý (nếu đã tải) đứng trước bookmark đã lưu. */
 fun BookmarksUiState.getDisplayList(): List<BookmarkUiModel> {
     val suggested = (suggestedUiState as? UiState.Success)?.data.orEmpty()
     val saved = (bookmarksUiState as? UiState.Success)?.data.orEmpty()
     return suggested + saved
 }
 
+/** `true` khi đang tải bookmark gợi ý từ API. */
 fun BookmarksUiState.isRefreshing(): Boolean = suggestedUiState is UiState.Loading
 
+/** Layout đang hiển thị, chỉ dựa vào bookmark đã lưu (gợi ý lỗi không làm màn hình chuyển sang Error). */
 fun BookmarksUiState.getContentState(): BookmarksContentState =
     when (bookmarksUiState) {
         is UiState.None, is UiState.Loading -> BookmarksContentState.Loading
@@ -203,6 +206,10 @@ class BookmarksViewModel(
 
     private var refreshJob: Job? = null
 
+    /**
+     * Bắt đầu theo dõi bookmark đã lưu trong Room.
+     * Bỏ qua nếu đang tải hoặc đã có dữ liệu, trừ khi [forceReload] (nút Retry).
+     */
     fun loadBookmarks(forceReload: Boolean = false) {
         // Room Flow keeps emitting: don't stack a second collector when the view is recreated
         val current = getCurrentState().bookmarksUiState
@@ -220,28 +227,33 @@ class BookmarksViewModel(
         )
     }
 
-    fun refreshSuggested() {
+    /**
+     * Gọi API lấy bookmark gợi ý. Bỏ qua nếu đang tải; lỗi thì bắn [BookmarksUiEvent.ShowRefreshError].
+     */
+    fun refreshSuggestedBookmarks() {
         if (uiState.value.isRefreshing()) return
         refreshJob?.cancel()
         setState { copy(suggestedUiState = UiState.Loading) }
         refreshJob = launchIO {
-            bookmarkRepository.getSuggestedBookmarks().collect { result ->
-                when (result) {
-                    is Result.Success -> {
-                        setState {
-                            copy(suggestedUiState = UiState.Success(result.data.map { it.toPresentation(isSuggested = true) }))
-                        }
-                    }
+            bookmarkRepository.getSuggestedBookmarks().collect { result -> applySuggestedBookmarksResult(result) }
+        }
+    }
 
-                    is Result.Error -> {
-                        setState { copy(suggestedUiState = UiState.Error(result.error)) }
-                        setEvent(BookmarksUiEvent.ShowRefreshError)
-                    }
-                }
+    // Each `when` branch is one line: the work lives in the named function below
+    private suspend fun applySuggestedBookmarksResult(result: Result<List<BookmarkDtoModel>>) {
+        when (result) {
+            is Result.Success -> setState {
+                copy(suggestedUiState = UiState.Success(result.data.map { it.toPresentation(isSuggested = true) }))
+            }
+
+            is Result.Error -> {
+                setState { copy(suggestedUiState = UiState.Error(result.error)) }
+                setEvent(BookmarksUiEvent.ShowRefreshError)
             }
         }
     }
 
+    /** Xoá bookmark khỏi Room (Room Flow tự cập nhật danh sách), rồi bắn [BookmarksUiEvent.ShowDeleteSuccess]. */
     fun deleteBookmark(id: Long) {
         launchIO(
             onError = { error ->
@@ -292,12 +304,12 @@ class BookmarksFragment :
         viewModel.uiState
             .map { it.getDisplayList() }
             .distinctUntilChanged()
-            .collectFlowOnView(viewLifecycleOwner) { updateDisplayList(it) }
+            .collectFlowOnView(viewLifecycleOwner) { updateBookmarksInfo(it) }
 
         viewModel.uiState
             .map { it.isRefreshing() }
             .distinctUntilChanged()
-            .collectFlowOnView(viewLifecycleOwner) { updateRefreshing(it) }
+            .collectFlowOnView(viewLifecycleOwner) { updateRefreshButtonState(it) }
 
         viewModel.uiEvent.collectFlowOnView(viewLifecycleOwner) { handleUiEvent(it) }
     }
@@ -314,61 +326,40 @@ class BookmarksFragment :
 
 ## feature/bookmarks/BookmarksFragmentEx.kt: view setup, render functions, events, navigation, dialogs
 
+Order: setup + back → one `// region` per screen area (its events, renders and dialogs) → content state + events. Every public function has a one-line KDoc.
+
 ```kotlin
+/** Gắn adapter cho danh sách và bắt đầu tải bookmark đã lưu. */
 fun BookmarksFragment.initView() {
     adapter.setListener(this)
     binding.rvBookmarks.adapter = adapter
     viewModel.loadBookmarks()
 }
 
-fun BookmarksFragment.updateContentState(contentState: BookmarksContentState) {
-    binding.progressBarLoading.isVisible = contentState is BookmarksContentState.Loading
-    binding.layoutError.isVisible = contentState is BookmarksContentState.Error
-    binding.layoutEmpty.isVisible = contentState is BookmarksContentState.Empty
-    binding.rvBookmarks.isVisible = contentState is BookmarksContentState.Success
-}
-
-fun BookmarksFragment.updateDisplayList(items: List<BookmarkUiModel>) {
-    adapter.submitList(items)
-}
-
-fun BookmarksFragment.updateRefreshing(isRefreshing: Boolean) {
-    binding.btnRefresh.isEnabled = !isRefreshing
-}
-
-fun BookmarksFragment.handleUiEvent(event: BookmarksUiEvent) {
-    when (event) {
-        is BookmarksUiEvent.ShowRefreshError -> displayToast(getString(R.string.cannot_load_suggested_bookmarks))
-        is BookmarksUiEvent.ShowDeleteSuccess -> displayToast(getString(R.string.bookmark_deleted))
-    }
-}
-
+/** Back của thiết bị và nút ← trên toolbar. */
 fun BookmarksFragment.onBackEvent() {
-    onSystemBack {
-        backEvent()
-    }
-
-    binding.ivBack.setPreventDoubleClick {
-        backEvent()
-    }
+    onSystemBack { backEvent() }
+    binding.ivBack.setPreventDoubleClick { backEvent() }
 }
 
-fun BookmarksFragment.refreshEvent() {
-    binding.btnRefresh.setPreventDoubleClickScaleView {
-        viewModel.refreshSuggested()
-    }
-}
-
-fun BookmarksFragment.retryEvent() {
-    binding.btnRetry.setPreventDoubleClick {
-        viewModel.loadBookmarks(forceReload = true)
-    }
-}
-
+/** Rời màn Bookmarks. */
 fun BookmarksFragment.backEvent() {
     navigator.navigateUp()
 }
 
+// region Bookmark list
+
+/** Đổ danh sách (gợi ý + đã lưu) vào RecyclerView. */
+fun BookmarksFragment.updateBookmarksInfo(items: List<BookmarkUiModel>) {
+    adapter.submitList(items)
+}
+
+/** Nút Retry trên layout lỗi: tải lại bookmark đã lưu. */
+fun BookmarksFragment.retryEvent() {
+    binding.btnRetry.setPreventDoubleClick { viewModel.loadBookmarks(forceReload = true) }
+}
+
+/** Mở màn chi tiết của bookmark được chạm. */
 fun BookmarksFragment.navigateToDetail(bookmarkId: Long) {
     navigator.navigateTo(
         R.id.action_bookmarksFragment_to_bookmarkDetailFragment,
@@ -376,13 +367,42 @@ fun BookmarksFragment.navigateToDetail(bookmarkId: Long) {
     )
 }
 
+/** Dialog xác nhận xoá [item]; bấm Delete thì ViewModel xoá. */
 fun BookmarksFragment.showConfirmDeleteDialog(item: BookmarkUiModel) {
-    val dialog = ConfirmDeleteBookmarkDialog.newInstance(
-        onConfirm = {
-            viewModel.deleteBookmark(item.id)
-        },
-    )
+    val dialog = ConfirmDeleteBookmarkDialog.newInstance(onConfirm = { viewModel.deleteBookmark(item.id) })
     safeShowDialog(dialog)
+}
+
+// endregion
+
+// region Refresh suggestions
+
+/** Nút Refresh: tải bookmark gợi ý từ API. */
+fun BookmarksFragment.refreshEvent() {
+    binding.btnRefresh.setPreventDoubleClickScaleView { viewModel.refreshSuggestedBookmarks() }
+}
+
+/** Khoá nút Refresh trong lúc đang tải gợi ý. */
+fun BookmarksFragment.updateRefreshButtonState(isRefreshing: Boolean) {
+    binding.btnRefresh.isEnabled = !isRefreshing
+}
+
+// endregion
+
+/** Chỉ một layout hiển thị: loading / lỗi / rỗng / danh sách. */
+fun BookmarksFragment.updateContentState(contentState: BookmarksContentState) {
+    binding.progressBarLoading.isVisible = contentState is BookmarksContentState.Loading
+    binding.layoutError.isVisible = contentState is BookmarksContentState.Error
+    binding.layoutEmpty.isVisible = contentState is BookmarksContentState.Empty
+    binding.rvBookmarks.isVisible = contentState is BookmarksContentState.Success
+}
+
+/** Xử lý hiệu ứng một lần từ ViewModel. */
+fun BookmarksFragment.handleUiEvent(event: BookmarksUiEvent) {
+    when (event) {
+        is BookmarksUiEvent.ShowRefreshError -> displayToast(getString(R.string.cannot_load_suggested_bookmarks))
+        is BookmarksUiEvent.ShowDeleteSuccess -> displayToast(getString(R.string.bookmark_deleted))
+    }
 }
 ```
 

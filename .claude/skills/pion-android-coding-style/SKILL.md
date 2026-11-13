@@ -1,6 +1,6 @@
 ---
 name: pion-android-coding-style
-description: Use when writing, generating, scaffolding, refactoring or reviewing Kotlin Android code (Fragment, ViewModel, UiState, UiEvent, RecyclerView adapter, DialogFragment, BottomSheet, Room, Retrofit, repository, use case, Koin/Hilt module) in any Android project, including brand-new or empty projects that have no base classes yet.
+description: Use when writing, generating, scaffolding, refactoring or reviewing Kotlin Android code (Fragment, ViewModel, UiState, UiEvent, RecyclerView adapter, DialogFragment, BottomSheet, Room, Retrofit, repository, use case, Koin/Hilt module) in any Android project, including brand-new or empty projects that have no base classes yet. Also use when naming or renaming Kotlin functions, classes or properties, when names are vague or misleading, when KDoc is missing, redundant or inconsistent with behavior, when a function is too long or deeply nested and must be split, or when grouping code with `// region`.
 ---
 
 # Pion Android Coding Style
@@ -57,7 +57,7 @@ Never fall back to raw `Fragment`, `ViewModel`, `ListAdapter` or `DialogFragment
 9. **Adapter**: `BaseListAdapter<Item, Binding>(createDiffCallback(...))`, with `interface Listener` + `setListener()` inside the adapter, and display formatting (dates, counts) done in `bindView`.
 10. **Dialog / BottomSheet**: `BaseDialogFragment<XBinding>(XBinding::inflate)`. Callbacks go through `companion fun newInstance(onConfirm: () -> Unit)` or a `Listener` + `setListener()`. Show it with `safeShowDialog(dialog)` / `safeShowBottomSheet(dialog)`.
 11. **Fragment**: extends `BaseFragment<FragmentXBinding, XViewModel>(FragmentXBinding::inflate, XViewModel::class)` and implements `XAdapter.Listener`. It holds public `val adapter = XAdapter()` plus screen vars. `init()` only calls FragmentEx functions. `subscribeObserver()` holds every flow collection, and each collection is one line that delegates: `.map { it.getXxx() }.distinctUntilChanged().collectFlowOnView(viewLifecycleOwner) { updateXxx(it) }`, plus `viewModel.uiEvent.collectFlowOnView(viewLifecycleOwner) { handleUiEvent(it) }`.
-12. **FragmentEx**: top-level `fun XFragment.initView()`, `fun XFragment.onBackEvent()`, `fun XFragment.xxxEvent()` (one per clickable area), `fun XFragment.backEvent()`, render functions `fun XFragment.updateXxx(value)` (one per collected value), `fun XFragment.updateContentState(contentState)`, `fun XFragment.handleUiEvent(event)`, navigation helpers, show-dialog helpers.
+12. **FragmentEx**: top-level `fun XFragment.initView()`, `fun XFragment.onBackEvent()`, `fun XFragment.xxxEvent()` (one per clickable area), `fun XFragment.backEvent()`, render functions `fun XFragment.updateXxxInfo(value)` / `updateXxxState(value)` (one per collected value), `fun XFragment.updateContentState(contentState)`, `fun XFragment.handleUiEvent(event)`, navigation helpers, `showXxxDialog()` helpers. Group functions by screen area in `// region`s and give each public function a one-line KDoc (see "Code organization").
 13. **DI + nav + resources**: register in the DI modules, add `action_xFragment_to_yFragment` to the nav graph, add keys to `BundleKey` and texts to `strings.xml`.
 
 A complete worked feature is in `feature-example.md`. Copy its shape.
@@ -211,6 +211,7 @@ fun GamesFragment.handleUiEvent(event: GamesUiEvent) {
 | Selecting a tab/filter reloads data | `setState { copy(selectedXxxId = id) }`; the combined extension recomputes |
 | Fragment adds an "All" tab / default item itself | `XxxUiModel.createAllXxx()` in the companion, prepended by the ViewModel |
 | Rendering logic inline in `subscribeObserver` | `{ updateXxx(it) }` / `{ handleUiEvent(it) }` delegating to FragmentEx |
+| One render function taking the whole `XxxUiState` or a bundle of several views | One collector + one `updateXxx(slice)` per UI component, each with `distinctUntilChanged()` |
 | `SharedFlow`, `SingleLiveEvent`, `showToast: Boolean` in UiState | `XxxUiEvent` sealed class + `setEvent()` + `handleUiEvent()` |
 | `ListAdapter` + `DiffUtil` object + ViewHolder class | `BaseListAdapter` + `createDiffCallback` + `bindView` |
 | `AlertDialog` / `MaterialAlertDialogBuilder` / Fragment Result API | Custom-layout `BaseDialogFragment` + `newInstance(callback)` |
@@ -225,14 +226,138 @@ fun GamesFragment.handleUiEvent(event: GamesUiEvent) {
 | Magic strings / numbers | `BundleKey`, `Constant`, `companion object` constants |
 | Hardcoded text / color / dp | `@string/`, `@color/`, `@dimen/_16dp` / `@dimen/_16sp`. If the project has no auto-dimens plugin (htkien.autodimens / sdp), declare these `_Xdp` names in `dimens.xml` |
 
-## Naming
+## Naming & KDoc
+
+The full rules (verb meanings, Dialog/UI/ViewModel name patterns, KDoc contract, rename/migration checks, review output format) are in `naming-kdoc.md`. **Read it before naming, renaming or reviewing names/KDoc.** The must-follow core:
+
+- A name states intent, a KDoc states the contract. The call site must reveal the main behavior without opening the implementation. English names, no vague words alone (`data`, `temp`, `process`, `handle`, `Manager`, `Helper`, `Utils`), no abbreviations (`ldUsr()`).
+- Booleans read as questions: `isXxx`, `hasXxx`, `canXxx`. Collections are plural. Constants `UPPER_SNAKE_CASE`.
+- Verbs mean something: `find` (may be null/empty), `get` (cheap value), `fetch` (external source), `refresh` (update existing data), `observe`, `save`, `delete`, `validate`. A `getXxx()` that hits the network is a lie.
+- ViewModel actions are verb + object (+ condition): `loadBookmarks()`, `refreshSuggestedBookmarks()`, `submitPasswordResetRequest(email)`, never `load()` / `getData()` / `submit()`.
+- KDoc on every added/changed public function and class (FragmentEx: one line naming the UI element or flow; ViewModel: what it changes, guards and side effects). Prose in **Vietnamese** by default, identifiers in English. Document only verified behavior; side effects (network, DB write, analytics, logging) are mandatory. No `@return` for `Unit`; overrides don't repeat the contract.
+
+Pion-specific names:
 
 - Files and classes: `XxxFragment`, `XxxFragmentEx.kt`, `XxxViewModel`, `XxxUiState`, `XxxUiEvent`, `XxxContentState`, `XxxDtoModel`, `XxxUiModel`, `XxxEntity`, `XxxDao`, `XxxRepository`/`XxxRepositoryImpl`, `GetAllXxxUseCase`/`DeleteXxxUseCase`/`SaveXxxUseCase`.
 - Mappers: `toDtoModel()` (entity → dto, and ui → dto), `toEntity()` (dto → entity, kept in the entity file), `toPresentation()` (dto → ui, kept in the UiModel file).
 - View ids: `tvTitle`, `ivBack`, `btnRetry`, `rvItems`, `layoutEmpty`, `layoutAdsBottom`, `includeEmpty`, `progressBarLoading`.
 - Layouts: `fragment_x`, `dialog_x`, `layout_item_x`, `layout_bottom_sheet_x`.
 - UiState fields that hold async state end in `UiState` (`historiesUiState`). Selections are `selectedXxxId`.
-- UiState extensions: `getXxx()` / `isXxx()`. FragmentEx render functions: `updateXxx()` (`updateContentState`, `updateSelectedGamesUiState`). Event dispatcher: `handleUiEvent()`. Synthetic item factories: `createAllXxx()` with `const val ALL_XXX_ID`.
+- UiState extensions: `getXxx()` / `isXxx()`. Event dispatcher: `handleUiEvent()`. Synthetic item factories: `createAllXxx()` with `const val ALL_XXX_ID`.
+- Fragment with several lists: one adapter per list, named after it (`controllerAdapter`, `genreTabAdapter`); a single list keeps `adapter`.
+- FragmentEx: input wiring `<area><Action>Event()` (`menuResetEvent()`, `retryEvent()`, also for SeekBar/Switch/EditText listeners: `audioVolumeEvent()`); render content the user reads (text, list, progress value) `update<Subject>Info(value)` (`updateBookmarksInfo`, `updateCountdownInfo`, `updateVolumeInfo`); render visibility/enabled/checked/mode `update<Subject>State(value)` / `update<Subject>UiState(value)` (`updateContentState`, `updateMenuPanelState`, `updateSelectedGamesUiState`); one-time assignment in `initView` `set<Subject>Info()`; private helpers split from a render function `bind<Subject>Content()`; dialogs `show<Purpose>Dialog()` / `show<Purpose>BottomSheet()`.
+
+## Code organization: regions & function splitting
+
+Code should read top-down like a table of contents: a public function lists its steps, each step is a named function, and related functions sit together under a region named after the screen area they serve.
+
+### Regions
+
+```kotlin
+fun PlayGameDemoFragment.initView() { … }
+fun PlayGameDemoFragment.onBackEvent() { … }
+
+// region Menu In-Game
+
+/** Nút ≡ mở panel Menu. */
+fun PlayGameDemoFragment.menuEvent() { … }
+
+/** Nút Reset trong Menu. */
+fun PlayGameDemoFragment.menuResetEvent() { … }
+
+/** Hiện/ẩn panel Menu (Reset / Exit). */
+fun PlayGameDemoFragment.updateMenuPanelState(isMenuPanelVisible: Boolean) { … }
+
+// endregion
+
+// region Play Time Gate (overlay hết giờ chơi: xem ad hoặc mua Premium)
+…
+// endregion
+
+fun PlayGameDemoFragment.updateContentState(contentState: PlayGameDemoContentState) { … }
+fun PlayGameDemoFragment.handleUiEvent(event: PlayGameDemoUiEvent) { … }
+private fun PlayGameDemoFragment.navigateToDownloadTutorial(game: GameUIModel) { … }
+```
+
+- Use `// region <Screen area or flow>` … `// endregion` (Android Studio folds them). Name the region after the area on the layout or the user flow (`Menu In-Game`, `Play Time Gate`, `Search`), optionally with a short explanation in parentheses.
+- One region = everything for that area: its click events, its render functions, and the private helpers only it uses.
+- FragmentEx order: `initView()` / `onBackEvent()` / `backEvent()` → one region per screen area → `updateContentState()` / `handleUiEvent()` → shared navigation and private helpers at the bottom.
+- ViewModel, Manager, long adapter: regions by user flow (`Load`, `Selection`, `Play Time Gate`), public actions first, then their private helpers.
+- Add regions when a file has 2+ screen areas/flows or more than ~8 functions; a region holds at least 2 functions. Don't nest regions.
+- **Never put a region inside a function body.** A function that needs sections is a function that needs splitting (below).
+- No banner comments (`// ======`, `// ------`, `// LOG 1: …`) and no temporary debug tags (`Timber.tag("check_xxx")`). Log with `Timber.tag(TAG)` and delete debug traces before committing.
+
+### Splitting functions
+
+```kotlin
+// Before: one function, sections marked by comments, branches inline
+private fun GameInformationFragment.updateActionButtonsState(state: ActionButtonsUiState) {
+    // region Play Demo
+    binding.layoutPlayDemo.isVisible = state.playDemoButton.isVisible
+    binding.viewPlayDemo.isEnabled = state.playDemoButton.isEnabled
+    binding.viewPlayDemo.alpha = state.playDemoButton.alpha
+    // endregion
+    // region Download
+    binding.btnDownload.isVisible = state.downloadButton.isVisible
+    binding.tvDownload.setText(state.getDownloadLabelRes())
+    // endregion
+}
+
+// After: one collector per UI component, each with distinctUntilChanged()
+// Fragment.subscribeObserver
+viewModel.uiState
+    .map { it.getPlayDemoButtonUiState() }
+    .distinctUntilChanged()
+    .collectFlowOnView(viewLifecycleOwner) { updatePlayDemoButtonState(it) }
+
+viewModel.uiState
+    .map { it.getDownloadLabelRes() }
+    .distinctUntilChanged()
+    .collectFlowOnView(viewLifecycleOwner) { updateDownloadLabelInfo(it) }
+
+// FragmentEx: one small render function per UI component
+/** Ô Play Demo (trái): hiện/ẩn, bật/tắt, mờ khi chưa sẵn sàng, màu nền từ remote config. */
+fun GameInformationFragment.updatePlayDemoButtonState(button: ActionButtonUiState) {
+    binding.viewPlayDemo.isVisible = button.isVisible
+    binding.viewPlayDemo.isEnabled = button.isEnabled
+    binding.viewPlayDemo.alpha = button.alpha
+    button.backgroundColor?.let { binding.viewPlayDemo.backgroundTintList = ColorStateList.valueOf(it) }
+}
+
+/** Nhãn nút Download (Download / Update / Resume). */
+fun GameInformationFragment.updateDownloadLabelInfo(@StringRes labelRes: Int) {
+    binding.tvDownload.setText(labelRes)
+}
+```
+
+### Render per UI component
+
+Each UI component (a Button, a TextView, a RecyclerView, an included layout) is rendered by **its own collector** and **its own render function**. A render runs only when its component's slice changes, and no component is redrawn because an unrelated field changed.
+
+- One collector per component: `viewModel.uiState.map { it.getXxx() }.distinctUntilChanged().collectFlowOnView(viewLifecycleOwner) { updateXxx(it) }`. `distinctUntilChanged()` is mandatory.
+- The slice holds **everything that one component needs**: visibility, enabled, alpha, color and text of the same view go together in one `data class XxxButtonUiState` (or a single `Boolean` / `@StringRes Int` / `String` when that is all it needs). Don't split one view into one collector per property.
+- A render function takes only that slice, never the whole `XxxUiState` or an object bundling several components (`ActionButtonsUiState` for the whole row).
+- When the slice combines several UiState fields, build it with a UiState extension `getXxx()` / `isXxx()` in the UiState file, so `distinctUntilChanged()` compares a stable value.
+- Exception: views that must change together atomically (the mutually exclusive layouts of `ContentState`) share one collector and one `updateContentState()`.
+
+```kotlin
+// A branch body becomes a named function; a compound condition becomes canXxx()/isXxx()
+private fun PlayGameDemoFragment.updatePlayTimeGateContentInfo() {
+    val canShowAds = canShowPlayTimeGateAds()
+    binding.includePlayTimeGate.btnPlayFreeWithAds.isVisible = canShowAds
+    if (canShowAds) bindPlayTimeGateAdsContent(AppRemoteConfig.gameDemoPlayTimeMinutes) else bindPlayTimeGateNoAdsContent()
+}
+
+fun PlayGameDemoFragment.canShowPlayTimeGateAds(): Boolean =
+    getDisplayConfig(DEMO_PLAY_TIME_REWARD_CONFIG)?.isOn == true || getDisplayConfig(DEMO_PLAY_TIME_INTER_CONFIG)?.isOn == true
+```
+
+- **One level of abstraction per function.** A public function reads as a list of steps; details live in private functions named after their result (`bindPlayTimeGateAdsContent`, not `doPart2`).
+- **Split when** the function is longer than ~30 lines, nests deeper than 2 levels, needs a comment to separate sections, or does two things you'd join with `And`. A ViewModel `importFolder()` of 200 lines becomes `importFolder()` → `findGameFiles()` → `importGameFile()` → `publishImportResult()`.
+- **Branches:** an `if`/`when` branch longer than ~3 lines, or doing a different job, becomes its own function. A compound condition (`&&` / `||`, null checks on config) becomes `canXxx()` / `isXxx()` / `hasXxx()`.
+- **Guard clauses** with early `return` instead of wrapping the body in `if`.
+- Helpers are `private` and placed right after their caller inside the same region; only functions the Fragment/other classes call stay public.
+- Don't split a 2–3 line function just to have more functions, and don't extract a helper that hides a single obvious line. Splitting is for reading, not for counting.
 
 ## Kotlin formatting
 
@@ -254,3 +379,7 @@ fun GamesFragment.handleUiEvent(event: GamesUiEvent) {
 - A Fragment that builds list items or tabs the data didn't contain
 - A toast, navigation or dialog driven by a UiState flag instead of a `XxxUiEvent`
 - `when (event)` with an `else` branch
+- A function longer than ~30 lines, nested more than 2 levels, or split into sections by comments / `// region` / `// =====` banners
+- A FragmentEx with several screen areas and no regions, or a public function with no KDoc
+- A collector without `distinctUntilChanged()`, or a render function that takes `XxxUiState` / several UI components at once
+- Vague names: `load()`, `getData()`, `process()`, `showDialog()`, `updateInfo()`, or a `getXxx()` that calls the network
