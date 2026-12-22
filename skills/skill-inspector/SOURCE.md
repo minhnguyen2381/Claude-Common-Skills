@@ -10,7 +10,7 @@
 
 `SKILL.md` is based on the revision above with these modifications:
 
-1. Renamed the skill to `skill-inspector` and reworded its `description`.
+1. Reworded the `description`.
 2. Added consent-based CLI setup guidance: the `skillspector` CLI (and `uv`) is installed only after explicit user confirmation; otherwise the review continues as a manual semantic review.
 3. Replaced the hard-coded `/tmp/` report path with a fresh temporary directory created per platform (`mktemp -d` on bash, `[System.IO.Path]::GetTempPath()` on PowerShell).
 4. Report language follows the user's language (Vietnamese example instead of Chinese).

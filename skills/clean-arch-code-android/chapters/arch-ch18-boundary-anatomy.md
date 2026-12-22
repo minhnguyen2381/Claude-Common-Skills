@@ -41,7 +41,7 @@ Lúc runtime, vượt ranh giới (boundary crossing) chỉ là **hàm bên này
 
 - **Data placement**: khi `UseCase` (cao) gọi `Repository` (thấp) qua interface, kiểu dữ liệu trả về (`LiveVideo`) phải **định nghĩa ở domain**, không phải `LiveVideoDtoModel` ở `data`. Hiện app mẫu làm ngược (`Flow<Result<List<XxxDtoModel>>>`), nên DTO đang "rò" lên tầng cao.
 - **Service-level chatty**: gọi API từng item trong list (`for (id in ids) api.getDetail(id)`) thì gom thành endpoint batch hoặc cache.
-- **Không hard-code URI cấp thấp**: `BASE_URL`/`MAPS_BASE_URL` nằm trong `BuildConfig` và `NetworkModule` (Main), không nằm trong UseCase. app mẫu đã làm đúng.
+- **Không hard-code URI cấp thấp**: `BASE_URL`/`MAPS_BASE_URL` nằm trong `BuildConfig` và `NetworkModule` (Main), không nằm trong UseCase. App mẫu đã làm đúng.
 - **Thread không phải boundary**: chuyển `withContext(Dispatchers.IO)` không làm code "tách tầng". Repository chạy trên IO vẫn có thể vi phạm Dependency Rule.
 
 ## Key Takeaways

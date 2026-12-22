@@ -37,7 +37,7 @@ Architecture là **hình dạng** mà người xây dựng tạo cho hệ thốn
 
 ## 🤖 Android mapping (chuyển thể, không có trong sách)
 - **Details trong một app Android**: Room vs DataStore vs file JSON assets, Retrofit vs Ktor, Koin vs Hilt, XML vs Compose, Glide vs Coil, Google Maps SDK, Firebase Remote Config, billing SDK (`:LibBilling`). **Policy**: quy tắc tìm camera gần nhất, quy tắc xác thực số điện thoại, quy tắc giới hạn lượt dùng free/premium.
-- **"Pretend the decision hasn't been made"**: công ty bắt buộc Koin, nhưng UseCase và ViewModel không nên `import org.koin.*` (chỉ dùng constructor injection), để mai đổi sang Hilt chỉ phải sửa `di/`. app mẫu đã làm đúng: `factoryOf(::XxxUseCase)`, constructor thuần.
+- **"Pretend the decision hasn't been made"**: dự án bắt buộc Koin, nhưng UseCase và ViewModel không nên `import org.koin.*` (chỉ dùng constructor injection), để mai đổi sang Hilt chỉ phải sửa `di/`. App mẫu đã làm đúng: `factoryOf(::XxxUseCase)`, constructor thuần.
 - **Physical addressing hiện đại**: hard-code tọa độ `LatLng`, URL ảnh CDN, hay key Remote Config khắp ViewModel. Hãy đặt sau một `ConfigProvider` / `LocationSource` interface.
 - **Operation visible**: thư mục `domain/usecase/numberLocator/ValidatePhoneNumberUseCase.kt` cho dev mới biết app *làm gì* mà không cần chạy app. Đây là điểm mạnh của app mẫu.
 

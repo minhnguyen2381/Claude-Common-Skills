@@ -42,7 +42,7 @@
 - Dùng "standard"/framework vì hype.
 
 ## 🤖 Android mapping (chuyển thể, không có trong sách)
-- **Separation of Main**: `Application` + Koin modules = construction; Fragment/ViewModel/UseCase = use. app mẫu đã có `di/AppModule.kt` gom `coreModule`, `networkModule`, `databaseModule`, `repositoryModule`, `useCaseModule`, `viewModelModule`.
+- **Separation of Main**: `Application` + Koin modules = construction; Fragment/ViewModel/UseCase = use. App mẫu đã có `di/AppModule.kt` gom `coreModule`, `networkModule`, `databaseModule`, `repositoryModule`, `useCaseModule`, `viewModelModule`.
 - **Lazy init trong Kotlin**: `by lazy { MyServiceImpl(...) }` trong class nghiệp vụ vẫn là hard-code dependency. Dùng `single { }` / `factory { }` của Koin (container lo lazy) và constructor injection.
 - **Factory khi app quyết định thời điểm tạo**: `ViewModelProvider.Factory`, Koin `factory { params -> ... }` với `parametersOf(id)`, `AssistedInject` (Hilt). Ví dụ `PlayerFactory.create(streamType)` khi người dùng chọn camera.
 - **Aspect-like cross-cutting trên Android** (noninvasive):

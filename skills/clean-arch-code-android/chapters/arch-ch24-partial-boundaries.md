@@ -33,7 +33,7 @@ Ranh giới đầy đủ (interface đối xứng hai chiều, Input/Output DS, 
 | One-dimensional (Strategy) | `interface LiveVideoRepository` + `Impl`, binding Koin | Thấp | ViewModel lỡ `import ...RepositoryImpl` hoặc gọi thẳng `ApiInterface` |
 | Facade | `CommonViewModel` / `AppRepository` gom mọi repo | Rất thấp | Phụ thuộc bắc cầu toàn bộ |
 
-- app mẫu hiện ở mức **skip the last step / one-dimensional**: có `domain/` và `data/` nhưng chung `:app`. Đúng như cảnh báo FitNesse, đã có dependency vượt sai chiều (`domain.usecase` → `data.repository`, `data.model.*UiModel`).
+- App mẫu hiện ở mức **skip the last step / one-dimensional**: có `domain/` và `data/` nhưng chung `:app`. Đúng như cảnh báo FitNesse, đã có dependency vượt sai chiều (`domain.usecase` → `data.repository`, `data.model.*UiModel`).
 - **Canh giữ partial boundary rẻ tiền** khi chưa tách module:
   - Thêm test kiến trúc bằng **Konsist** (thư viện lint kiến trúc cho Kotlin), ví dụ assert "các file trong `..domain..` không import `..data..` hoặc `android..`".
   - Hoặc một bước CI dùng `grep` (xem lệnh ở arch-ch22).

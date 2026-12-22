@@ -61,7 +61,7 @@ class LiveCameraSearchResultViewModel(/* deps */) : BaseViewModel<State, Event>(
     companion object { private const val PAGE_SIZE = 20 }
 }
 ```
-- **File size**: ViewModel/Fragment Android hay phình quá 500 dòng. app mẫu đã tách `Fragment` và `FragmentEx` (init/click). Tiếp tục tách reducer, mapper và adapter ra file riêng khi vượt ~200–300 dòng.
+- **File size**: ViewModel/Fragment Android hay phình quá 500 dòng. App mẫu đã tách `Fragment` và `FragmentEx` (init/click). Tiếp tục tách reducer, mapper và adapter ra file riêng khi vượt ~200–300 dòng.
 - **Kotlin-specific density**: trailing lambda và chain `.map{}.filter{}`: mỗi bước một dòng khi chain > 2 bước; dùng trailing comma cho danh sách tham số nhiều dòng (giúp diff sạch).
 - **XML layout** cũng là code: thứ tự attribute nhất quán (`id`, `layout_*`, rồi style), dùng `@dimen`/`@color`/`@string` (app mẫu bắt buộc, là một dạng "team rules").
 

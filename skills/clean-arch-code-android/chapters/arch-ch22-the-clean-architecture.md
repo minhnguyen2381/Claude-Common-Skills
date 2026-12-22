@@ -80,7 +80,7 @@ class SearchLiveCamerasUseCase(private val repo: LiveVideoRepository) {
 # domain không được import data/feature/android
 grep -rnE "^import (com\.example\.app\.(data|feature)|android\.|com\.google\.android)" app/src/main/java/com/example/app/domain
 ```
-  app mẫu hiện có các hit loại này (use case import `data.repository.*`, `data.model.*UiModel`, `android.content.Context`, `com.google.android.gms`). Đó là danh sách việc cần dọn.
+  App mẫu có các hit loại này (use case import `data.repository.*`, `data.model.*UiModel`, `android.content.Context`, `com.google.android.gms`). Đó là danh sách việc cần dọn.
 - **Data qua ranh giới**: Repository nên trả domain model, không trả `XxxDtoModel` có `@SerializedName`; Room `@Entity` không được lên tới ViewModel.
 
 ## Key Takeaways

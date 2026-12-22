@@ -42,7 +42,7 @@
 | `FirebaseMessagingService`, `BroadcastReceiver` | Handler/UseCase nhận DS đơn giản |
 | Google Maps `GoogleMap` callbacks | `MapPresenter` tính marker list, camera bounds |
 
-- **Mâu thuẫn với một quy ước của app mẫu**: CLAUDE.md của dự án ghi *"Format display values in the adapter, not in the UIModel"*. Sách khuyên **ngược lại**: Presenter format, View humble. Format trong adapter thì logic hiển thị (định dạng view count "1.2K", ngày, màu trạng thái live/offline) **không unit test được**. Lý do thực tế của quy ước kia thường là cần `Context` để lấy string resource. Cách giải giữ View humble:
+- **Mâu thuẫn với một quy ước hay gặp**: nhiều dự án ghi *"Format display values in the adapter, not in the UIModel"*. Sách khuyên **ngược lại**: Presenter format, View humble. Format trong adapter thì logic hiển thị (định dạng view count "1.2K", ngày, màu trạng thái live/offline) **không unit test được**. Lý do thực tế của quy ước kia thường là cần `Context` để lấy string resource. Cách giải giữ View humble:
 ```kotlin
 // UiText: Presenter quyết định "hiển thị gì", View chỉ resolve resource
 sealed interface UiText {

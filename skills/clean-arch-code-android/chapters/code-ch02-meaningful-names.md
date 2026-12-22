@@ -69,7 +69,7 @@ val flaggedCells = gameBoard.filter(Cell::isFlagged)
 - **Encoding kiểu Android cũ**: `mViewModel`, `sInstance`, `IRepository`. Kotlin style guide và sách đều nói bỏ. **View ID** (`tvTitle`, `btnSetting`, `rvMain`) là encoding, nhưng là quy ước phổ biến để phân biệt widget trong ViewBinding; chấp nhận được **chỉ** cho view ID, không dùng cho biến logic.
 - **One word per concept**: repository dùng `get…` (one-shot) / `observe…` (Flow). Đừng trộn `fetch`/`load`/`retrieve`. UseCase đặt tên động từ + danh từ: `GetAllCitiesUseCase`, `SaveSearchHistoryLiveVideoUseCase` ✅.
 - **Đừng pun**: `refresh()` ở chỗ này là gọi API lại, chỗ kia là xóa cache. Tách thành `reload()` / `clearCache()`.
-- **Gratuitous context**: prefix mọi class bằng tên app (`SatXxx`) hay package `com.example.app` lặp lại trong tên class.
+- **Gratuitous context**: prefix mọi class bằng tên app (`MyAppXxx`) hay package `com.example.app` lặp lại trong tên class.
 - **Static factory có tên** trong Kotlin: `companion object { fun fromE164(raw: String) }` hoặc top-level `fun Coordinates.Companion.of(latLng: LatLng)`.
 
 ## Key Takeaways

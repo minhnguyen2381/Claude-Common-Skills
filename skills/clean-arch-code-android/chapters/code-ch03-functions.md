@@ -69,7 +69,7 @@ Refactor `testableHtml` (Listing 3-1, dài, lặp thuật toán 4 lần cho SetU
 ## 🤖 Android mapping (chuyển thể, không có trong sách)
 - **Stepdown trong ViewModel/Fragment**:
 ```kotlin
-// Fragment (app mẫu pattern init + FragmentEx) — đọc như mục lục
+// Fragment (pattern init + FragmentEx) — đọc như mục lục
 override fun init(view: View, savedInstanceState: Bundle?) {
     initView()
     settingEvent()
@@ -91,7 +91,7 @@ private fun render(result: Result<SearchCamerasResponse>) = when (result) {
 - **Switch theo type**: `when (camera.type) { YOUTUBE -> …; HLS -> …; MJPEG -> … }` lặp ở Adapter, Player và Analytics. Gom vào **sealed class** / Strategy với factory **một chỗ** (`PlayerFactory.create(type)`). Kotlin `when` trên sealed class là exhaustive, nhưng quy tắc "chỉ một nơi" vẫn áp dụng.
 - **CQS với state**: `setState {}` (command) và `getCurrentState()` (query) đã tách; tránh hàm kiểu `fun loadIfNeeded(): Boolean` vừa load vừa trả cờ.
 - **Side effect ẩn**: `isPremium()` mà bên trong còn ghi analytics hoặc refresh DataStore là temporal coupling.
-- **Exceptions vs `Result` trong Kotlin**: sách ủng hộ exception. app mẫu dùng `sealed class Result` cho Flow repository, một dạng "error value". Cách hòa giải: giữ `Result` **sealed** (không phải enum mã lỗi), xử lý bằng `when`/`onSuccess`/`onError` để tránh `if` lồng, **không** tạo enum `ErrorCode` dùng chung toàn app (dependency magnet); phân loại lỗi bằng exception type (`NoNetworkException`, `QuotaExceededException`). Trong hàm suspend nội bộ, cứ throw và để một nơi (`launchIO` handler / repository `catch`) xử lý. **Luôn rethrow `CancellationException`**.
+- **Exceptions vs `Result` trong Kotlin**: sách ủng hộ exception. App mẫu dùng `sealed class Result` cho Flow repository, một dạng "error value". Cách hòa giải: giữ `Result` **sealed** (không phải enum mã lỗi), xử lý bằng `when`/`onSuccess`/`onError` để tránh `if` lồng, **không** tạo enum `ErrorCode` dùng chung toàn app (dependency magnet); phân loại lỗi bằng exception type (`NoNetworkException`, `QuotaExceededException`). Trong hàm suspend nội bộ, cứ throw và để một nơi (`launchIO` handler / repository `catch`) xử lý. **Luôn rethrow `CancellationException`**.
 - **Extract try/catch**: trong coroutine, `try` ở đầu hàm, thân việc chính ở hàm riêng:
 ```kotlin
 suspend fun refresh() = try { refreshCatalogAndCameras() } catch (e: IOException) { reportOffline(e) }

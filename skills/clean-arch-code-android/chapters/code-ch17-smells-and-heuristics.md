@@ -54,7 +54,7 @@ Danh mục **66 smell/heuristic** (nhiều cái lấy từ *Refactoring* của F
 | G21 | **Understand the Algorithm** | Đừng "nhét `if` cho tới khi test pass"; refactor tới khi hiển nhiên |
 | G22 | **Make Logical Dependencies Physical** (`PAGE_SIZE` ở `HourlyReporter`) | Hỏi bên sở hữu (`formatter.maxPageSize`), đừng giả định |
 | G23 | **Prefer Polymorphism to If/Else or Switch/Case**, quy tắc **"ONE SWITCH"** | Mỗi loại lựa chọn chỉ một `when`, dùng để tạo object đa hình |
-| G24 | **Follow Standard Conventions** | Kotlin coding conventions + ktlint/detekt; quy ước team (app mẫu CLAUDE.md) |
+| G24 | **Follow Standard Conventions** | Kotlin coding conventions + ktlint/detekt; quy ước team (ghi trong CLAUDE.md) |
 | G25 | **Replace Magic Numbers with Named Constants** (cả magic string `"John Doe"`) | `const val`, `@dimen`, `@string`; ngoại lệ: công thức hiển nhiên (`* 2`) |
 | G26 | **Be Precise** (float cho tiền là "almost criminal") | Tiền dùng `Long` (đơn vị nhỏ nhất)/`BigDecimal`; khai báo `List` không phải `ArrayList`; xử lý `null`, nhiều bản ghi, concurrent update |
 | G27 | **Structure over Convention** | sealed/abstract buộc implement, tốt hơn quy ước đặt tên + `when` |

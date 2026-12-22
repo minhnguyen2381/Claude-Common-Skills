@@ -59,7 +59,7 @@ public void testSymbolicLinksAreNotInXmlPageHierarchy() throws Exception {
 
 ## 🤖 Android mapping (chuyển thể, không có trong sách)
 - **F.I.R.S.T. trên Android**:
-  - *Fast/Repeatable*: test JVM (`src/test`) cho UseCase/ViewModel/mapper; không cần emulator, không mạng thật. Dùng `kotlinx-coroutines-test` (`runTest`, `StandardTestDispatcher`) và inject dispatcher. app mẫu đã có `mockito-kotlin` và `kotlinx-coroutines-test` trong `libs.versions.toml`.
+  - *Fast/Repeatable*: test JVM (`src/test`) cho UseCase/ViewModel/mapper; không cần emulator, không mạng thật. Dùng `kotlinx-coroutines-test` (`runTest`, `StandardTestDispatcher`) và inject dispatcher. App mẫu đã có `mockito-kotlin` và `kotlinx-coroutines-test` trong `libs.versions.toml`.
   - *Independent*: không dùng `object` singleton giữ state giữa test; reset Koin (`stopKoin()`) nếu test có dùng Koin.
   - *Self-validating*: assert trên `uiState.value`, không đọc Logcat.
   - *Timely*: viết test UseCase trước khi viết ViewModel gọi nó.

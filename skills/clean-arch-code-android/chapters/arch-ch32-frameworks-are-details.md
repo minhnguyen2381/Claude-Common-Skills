@@ -46,7 +46,7 @@ Framework hữu ích nhưng **không phải kiến trúc**. Quan hệ với tác
 | Google Maps SDK (`LatLng`) | ❌ cho domain | UI/map adapter; domain dùng `Coordinates` |
 
 - **ViewModel là "proxy"**: `BaseViewModel : androidx.lifecycle.ViewModel` là đúng chỗ (adapter layer). Business rule đặt trong UseCase (POJO) để ViewModel chỉ điều phối. Nếu logic tính toán nằm trong ViewModel thì đã "cưới" Jetpack ở mức business.
-- **Base class nặng của chính mình cũng là framework**: `BaseFragment`/`BaseViewModel` cùng quy tắc "mandatory, never use raw Android classes" giúp đồng nhất, nhưng mọi màn hình bị "cưới" base class nội bộ. Giữ base class **mỏng**; ưu tiên extension function (`launchIO`, `collectFlowOnView`, `setPreventDoubleClick`). app mẫu đã làm vậy cho phần lớn tiện ích, và đó là hướng nên tiếp tục.
+- **Base class nặng của chính mình cũng là framework**: `BaseFragment`/`BaseViewModel` cùng quy tắc "mandatory, never use raw Android classes" giúp đồng nhất, nhưng mọi màn hình bị "cưới" base class nội bộ. Giữ base class **mỏng**; ưu tiên extension function (`launchIO`, `collectFlowOnView`, `setPreventDoubleClick`). App mẫu đã làm vậy cho phần lớn tiện ích, và đó là hướng nên tiếp tục.
 - **"Date before marrying"**: muốn thử Compose, Paging 3 hay Hilt thì bắt đầu ở một feature rìa (ví dụ màn Setting), không chuyển đổi toàn app ngay.
 
 ## Key Takeaways

@@ -28,7 +28,7 @@ Nhìn vào cấu trúc thư mục cấp cao, kiến trúc phải **"hét lên" m
 - **Không test được use case nếu không bật server/DB**.
 
 ## 🤖 Android mapping (chuyển thể, không có trong sách)
-- **app mẫu hôm nay** (`app/src/main/java/com/example/app/`):
+- **App mẫu, tổ chức theo layer** (`app/src/main/java/com/example/app/`):
 ```
 app/ base/ customView/ data/ di/ domain/ feature/ util/      ← top-level hét "MVVM + Koin"
 feature/ liveCameraMainScreen/ numberLocatorMap/ streetView360Map/ ...  ← cấp 2 mới hét use case
@@ -47,7 +47,7 @@ core/ (base, di, util, designsystem)
   - **Koin**: chỉ xuất hiện trong `di/` và Fragment (`by viewModel()`); UseCase/Repository dùng constructor thuần.
   - **Firebase Remote Config / Analytics**: bọc sau `ConfigProvider` / `AnalyticsLogger` interface để test và để đổi vendor.
   - **Billing SDK**: nằm trong `:LibBilling`, không lan vào domain.
-- **Testable**: `./gradlew :app:testDebugUnitTest` chạy UseCase với fake repository, không Robolectric, không emulator. app mẫu mới có `ExampleUnitTest.kt` và một vài test trong `data/domain/feature/util`. Thước đo screaming architecture thực tế là mỗi use case có test JVM thuần.
+- **Testable**: `./gradlew :app:testDebugUnitTest` chạy UseCase với fake repository, không Robolectric, không emulator. Chỉ có `ExampleUnitTest.kt` thì chưa tính. Thước đo screaming architecture thực tế là mỗi use case có test JVM thuần.
 
 ## Key Takeaways
 1. Top-level structure phải hét use case, không hét framework.

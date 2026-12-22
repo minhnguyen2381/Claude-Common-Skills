@@ -173,4 +173,5 @@ description: "Knowledge base from \"Clean Architecture: A Craftsman's Guide to S
 
 ## Scope & Limits
 - Tóm tắt tổng hợp, không chép nguyên văn sách. Mục 🤖 Android mapping và `android-patterns.md` là **chuyển thể** (sách dùng Java), tham chiếu quy ước app mẫu.
+- **App mẫu** trong mọi chương là một app Android giả định cỡ vừa (bản đồ, live camera, tra số điện thoại; có premium), dùng làm ví dụ xuyên suốt.
 - Khi sách xung đột với quy ước Kotlin/dự án (J1 wildcard import, exception vs `Result`, format ở Adapter vs Presenter), xem ghi chú trade-off trong chương; quy ước team thắng (G24) nếu không phá nguyên tắc cốt lõi. Hình/UML trong PDF không đọc được, đã tái dựng bằng mô tả.

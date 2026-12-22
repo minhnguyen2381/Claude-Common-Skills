@@ -1,7 +1,8 @@
 # 🤖 Android Patterns — Clean Code + Clean Architecture cho Android
 
 > Phần **chuyển thể**, không có trong hai cuốn sách. Mỗi pattern ghi rõ nguyên tắc gốc (arch-chNN / code-chNN / mã heuristic).
-> Stack tham chiếu theo dự án app mẫu: Kotlin, XML + ViewBinding, single-Activity + Navigation, **Koin**, Coroutines/Flow, Room, Retrofit/OkHttp, DataStore, `BaseViewModel<State, Event>` + `setState {}` + `launchIO {}`, `Result<T>` (data) / `UiState<T>` (UI), DtoModel → UIModel. Compose/Hilt áp dụng tương tự.
+> **App mẫu** trong mọi chương là một app Android giả định cỡ vừa (bản đồ, live camera, tra số điện thoại; có premium), dùng làm ví dụ xuyên suốt.
+> Stack của app mẫu: Kotlin, XML + ViewBinding, single-Activity + Navigation, **Koin**, Coroutines/Flow, Room, Retrofit/OkHttp, DataStore, `BaseViewModel<State, Event>` + `setState {}` + `launchIO {}`, `Result<T>` (data) / `UiState<T>` (UI), DtoModel → UIModel. Compose/Hilt áp dụng tương tự.
 
 ---
 
@@ -39,7 +40,7 @@
 
 ## 2. Bố cục package/module
 
-**Giai đoạn 1: một `:app`, package-by-feature, domain thuần** (phù hợp app mẫu hiện tại; "skip the last step", arch-ch24):
+**Giai đoạn 1: một `:app`, package-by-feature, domain thuần** (phù hợp app mẫu; "skip the last step", arch-ch24):
 ```
 com/example/app/
 ├── core/            base/, di/ (Main), util/, designsystem/, navigation/Navigator

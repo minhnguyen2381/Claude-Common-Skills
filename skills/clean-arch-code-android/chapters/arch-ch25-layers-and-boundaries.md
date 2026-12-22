@@ -34,7 +34,7 @@ Hệ thống thường có **nhiều hơn 3 tầng** (UI, business, DB). Ranh gi
 - **API do implementer định nghĩa** (ví dụ domain dùng API do Retrofit service quy định).
 
 ## 🤖 Android mapping (chuyển thể, không có trong sách)
-Liệt kê trục thay đổi cho một app kiểu app mẫu và quyết định:
+Liệt kê trục thay đổi cho app mẫu và quyết định:
 | Trục thay đổi | Ví dụ | Quyết định gợi ý |
 |---|---|---|
 | Ngôn ngữ UI (23 ngôn ngữ) | `strings.xml` | Đã có (Android resource), giữ `UiText` ở Presenter |

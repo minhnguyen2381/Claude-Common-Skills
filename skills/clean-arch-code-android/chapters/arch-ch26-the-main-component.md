@@ -56,8 +56,8 @@ class App : Application() {
     }
 }
 ```
-- **"Inject at Main, distribute normally"**: UseCase, Repository và ViewModel nhận dependency qua **constructor thuần**, không `KoinComponent`, không `by inject()` bên trong. app mẫu tuân thủ ở UseCase/Repository (`factoryOf(::XxxUseCase)`, `singleOf(::XxxImpl) bind Xxx::class`). Chỗ cần soi lại: `BaseFragment` cung cấp `dataStoreRepository`, `logger` cho mọi Fragment (DI framework thấm vào base class).
-- **Nhiều Main = build variants / flavors**: `src/debug/.../DebugModule.kt` (Chucker, fake billing, log BODY) và `src/release/.../ReleaseModule.kt` (no-op). app mẫu đã làm đúng tinh thần này với `chucker-library` / `chucker-library-no-op` và mức log theo build type. Mở rộng tự nhiên: `testModule` thay `LiveVideoRepository` bằng fake cho UI test.
+- **"Inject at Main, distribute normally"**: UseCase, Repository và ViewModel nhận dependency qua **constructor thuần**, không `KoinComponent`, không `by inject()` bên trong. App mẫu tuân thủ ở UseCase/Repository (`factoryOf(::XxxUseCase)`, `singleOf(::XxxImpl) bind Xxx::class`). Chỗ cần soi lại: `BaseFragment` cung cấp `dataStoreRepository`, `logger` cho mọi Fragment (DI framework thấm vào base class).
+- **Nhiều Main = build variants / flavors**: `src/debug/.../DebugModule.kt` (Chucker, fake billing, log BODY) và `src/release/.../ReleaseModule.kt` (no-op). App mẫu đã làm đúng tinh thần này với `chucker-library` / `chucker-library-no-op` và mức log theo build type. Mở rộng tự nhiên: `testModule` thay `LiveVideoRepository` bằng fake cho UI test.
 - **Chuỗi "bẩn" ở Main**: Remote Config default values, URL, API key, danh sách quốc gia mặc định nên nằm ở `di/`/`BuildConfig`/resource, không nằm trong UseCase.
 
 ## Key Takeaways

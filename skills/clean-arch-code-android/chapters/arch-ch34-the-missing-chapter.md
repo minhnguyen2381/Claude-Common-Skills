@@ -46,11 +46,11 @@ internal class LiveVideoRepositoryImpl(private val api: LiveVideoApi) : LiveVide
 val dataModule = module { singleOf(::LiveVideoRepositoryImpl) bind LiveVideoRepository::class }
 ```
   `:feature:camera` không thể `import LiveVideoRepositoryImpl` vì compiler báo lỗi.
-- **Relaxed layering trên Android**: ViewModel inject thẳng `ApiInterface` / DAO / `DataStoreRepository` bỏ qua UseCase. app mẫu cho phép điều này một cách hợp lệ ("use cases exist for complex features"), là lựa chọn thực dụng kiểu CQRS cho màn đơn giản. Nhưng cần một **quy tắc rõ ràng** (ví dụ: "ViewModel được gọi Repository trực tiếp cho read đơn giản; mọi rule nghiệp vụ/quyền premium phải qua UseCase") và nên cưỡng chế bằng Konsist test.
+- **Relaxed layering trên Android**: ViewModel inject thẳng `ApiInterface` / DAO / `DataStoreRepository` bỏ qua UseCase. App mẫu cho phép điều này một cách hợp lệ ("use cases exist for complex features"), là lựa chọn thực dụng kiểu CQRS cho màn đơn giản. Nhưng cần một **quy tắc rõ ràng** (ví dụ: "ViewModel được gọi Repository trực tiếp cho read đơn giản; mọi rule nghiệp vụ/quyền premium phải qua UseCase") và nên cưỡng chế bằng Konsist test.
 - **Bốn kiểu tổ chức trong Android**:
 | Kiểu | Android | Đánh giá |
 |---|---|---|
-| By layer | `data/ domain/ feature/ di/` top-level (app mẫu hiện tại) | Dễ bắt đầu, không hét domain |
+| By layer | `data/ domain/ feature/ di/` top-level (app mẫu) | Dễ bắt đầu, không hét domain |
 | By feature | `liveCamera/` chứa Fragment+VM+UseCase+Repo | Hét domain, dễ Périphérique nếu mọi thứ public |
 | Ports & adapters | `:core:domain` + `:core:data` + `:app` | Tốt; cẩn thận Périphérique trong `:core:data` |
 | By component | `:feature:camera` chứa domain+data nội bộ `internal`, chỉ expose `CameraComponent`/Koin module + UI entry | Compiler cưỡng chế mạnh nhất |
