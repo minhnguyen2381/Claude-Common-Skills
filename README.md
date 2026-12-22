@@ -1,239 +1,243 @@
-# ClaudeSkillCommon
+> Nếu bạn là AI agent được yêu cầu cài đặt repo này, hãy đọc và làm theo [INSTALL-FOR-AGENTS.md](INSTALL-FOR-AGENTS.md).
 
-Kho skills và commands dùng chung cho Claude Code (`.claude`) và Codex/agents runtime (`.agents`).
+# Common Skills
 
-## Cấu trúc repo
+Bộ skill dùng chung cho các AI agent lập trình: **Claude Code, Codex, Antigravity, Cursor, Grok Build**.
 
-```text
-ClaudeSkillCommon/
-├── .claude/
-│   ├── commands/           # Slash commands (vd. review-android.md)
-│   ├── skills/             # Skill bundles (android-code-review, git-workflow, ...)
-│   └── settings.local.json # Permissions cụ thể máy — không deploy mặc định
-└── scripts/
-    ├── deploy-claude-agents.cmd   # Launcher (khuyên dùng trên Windows)
-    ├── deploy-claude-agents.ps1
-    └── deploy-claude-agents.sh    # Bản tương đương cho Linux/macOS
-```
+Bộ cài làm 2 việc:
 
-Khi deploy sang project khác, script tạo **hai thư mục giống nhau**:
+1. Cài 13 skill bên dưới vào đúng thư mục của từng tool.
+2. Ghi một **rule bắt buộc**: với mọi task trên dự án **Android & Jetpack Compose Multiplatform**, agent phải nạp và làm theo skill `android-coding-style` (tự động bỏ qua ở loại dự án khác).
 
-| Thư mục đích | Dùng cho |
+| Skill | Dùng khi |
 |---|---|
-| `{project}/.claude/` | Claude Code |
-| `{project}/.agents/` | Codex / agents runtime |
+| `android-coding-style` | Viết, sửa, refactor, review code Kotlin theo base kit của dự án (**bắt buộc mọi task trên dự án Android & Compose Multiplatform**) |
+| `android-code-review` | Review code Android (commit, branch, PR hoặc thay đổi chưa commit) |
+| `android-yagni-kiss-dry-review` | Review nhanh, chỉ soi YAGNI / KISS / DRY |
+| `clean-arch-code-android` | Tra cứu Clean Architecture / Clean Code áp dụng cho Android |
+| `android-qa-testing` | Viết test case QA từ SRS (hoặc `acceptance.json` nếu có), xuất `.xlsx`, chạy thử trên emulator |
+| `android-requirement-audit` | Audit SRS + ảnh design (chỉ chạy khi được gọi): đề xuất có phương án/ưu nhược, chốt tiêu chí nghiệm thu (`acceptance.json`) |
+| `implement-firebase-tracking` | Thêm Firebase event tracking cho màn hình hoặc tính năng |
+| `git-commit-multi-mission-push` | Tách thay đổi thành nhiều commit theo từng nhiệm vụ rồi push |
+| `debug-with-log` | Debug bug Android/CMP bằng log: đặt log theo giả thuyết, chờ log, phân tích root cause, fix, dọn log (gọi khi cần) |
+| `expert-consultation` | Tham vấn 1–3 advisor chỉ-đọc khi debug/điều tra bế tắc hoặc bằng chứng mâu thuẫn |
+| `self-evolve` | Ghi bài học vào `.agents/learnings/`, đề xuất cập nhật rule/skill khi được duyệt (mọi dự án) |
+| `skill-inspector` | Thẩm định an toàn skill bên thứ 3 trước khi cài (NVIDIA SkillSpector + review mã nguồn) |
 
-## Yêu cầu
+Có 2 cách cài. Cách nào cũng hỏi đúng 2 bước: **cài cho tool nào** (chọn nhiều), rồi **cài Global hay Project**.
 
-- Windows: PowerShell 5.1 trở lên (hoặc PowerShell 7+)
-- Linux/macOS: Bash 4+ (có sẵn trên hầu hết distro/macOS)
-- Quyền ghi vào thư mục project đích
+---
 
-## Cách dùng (Windows)
+## Mode 1: Cài bằng Agent
 
-Chạy từ thư mục gốc repo `ClaudeSkillCommon`.
+Mở agent trong thư mục project (hoặc ở bất kỳ đâu nếu muốn cài Global), rồi gửi:
 
-> **Windows mặc định chặn chạy `.ps1`** (`running scripts is disabled`). Dùng file **`.cmd`** bên dưới — không cần đổi Execution Policy.
+```text
+Cài đặt Common Skills từ https://github.com/minhnguyen2381/Claude-Common-Skills
+```
 
-### Deploy thông thường (khuyên dùng)
+Agent sẽ:
 
-Copy skills/commands sang project đích (cả `.claude` và `.agents`):
+1. Clone repo về thư mục tạm.
+2. Hỏi **cài cho tool nào**. Claude Code hiện ô checkbox; agent khác hiện danh sách đánh số.
+3. Hỏi **Global hay Project**. Nếu chọn Project, agent xác nhận thư mục project với bạn.
+4. Chạy script cài đặt với lựa chọn của bạn, báo lại những file đã ghi.
+5. Đề xuất thêm một số thư viện thứ 3 tuỳ chọn giúp agent làm việc hiệu quả hơn (`superpowers`, `graphify`, `andrej-karpathy-skills`, `ponytail`, Android CLI của Google), cùng hook tự format Kotlin `ktfmt-format` nếu bạn chọn Claude Code, và hỗ trợ cài luôn nếu bạn chọn, trước khi xoá thư mục tạm.
+
+Các bước chi tiết agent làm theo nằm trong [INSTALL-FOR-AGENTS.md](INSTALL-FOR-AGENTS.md).
+
+---
+
+## Mode 2: Cài bằng Script
+
+Clone repo về rồi chạy script từ bất kỳ thư mục nào.
+
+**Windows** (mở CMD hoặc PowerShell trong thư mục repo; dùng file `.cmd` để không bị Execution Policy chặn):
 
 ```bat
-.\scripts\deploy-claude-agents.cmd -TargetPath "D:\AndroidStudioProjects\MyApp"
+.\install.cmd
 ```
 
-Hoặc PowerShell (nếu Execution Policy cho phép):
+**macOS / Linux / Git Bash:**
 
-```powershell
-.\scripts\deploy-claude-agents.ps1 -TargetPath "D:\AndroidStudioProjects\MyApp"
+```bash
+bash install.sh
 ```
 
-### Xem trước (không ghi file)
+Script hỏi lần lượt:
+
+```text
+Bước 1/2 — Chọn tool (gõ số để bật/tắt, a = tất cả, Enter = xong):
+  1. [x] Claude Code
+  2. [ ] Codex
+  3. [x] Antigravity
+  4. [ ] Cursor
+  5. [ ] Grok Build
+> 
+Bước 2/2 — Cài vào: 1. Global (mọi project)  2. Project (chỉ project này)
+> 2
+Thư mục gốc project (Enter = D:\AndroidStudioProjects\MyApp):
+```
+
+### Chạy không tương tác
+
+Truyền đủ tham số thì script không hỏi gì (agent dùng cách này):
 
 ```bat
-.\scripts\deploy-claude-agents.cmd -TargetPath "D:\AndroidStudioProjects\MyApp" -WhatIf
+.\install.cmd -Tools claude,cursor -Scope project -TargetPath "D:\AndroidStudioProjects\MyApp"
+.\install.cmd -Tools all -Scope global
 ```
 
-### Kèm `settings.local.json`
-
-Mặc định script **bỏ qua** `settings.local.json` vì file này chứa permissions gắn với máy cụ thể. Chỉ bật khi bạn chủ đích muốn copy:
-
-```bat
-.\scripts\deploy-claude-agents.cmd -TargetPath "D:\AndroidStudioProjects\MyApp" -IncludeSettings
-```
-
-### Chỉ định nguồn khác
-
-Mặc định nguồn là `.claude` trong repo này. Có thể override:
-
-```bat
-.\scripts\deploy-claude-agents.cmd -TargetPath "D:\AndroidStudioProjects\MyApp" -SourcePath "F:\ClaudeSkillCommon\.claude"
-```
-
-## Cách dùng (Linux/macOS)
-
-Chạy từ thư mục gốc repo `ClaudeSkillCommon`.
-
-### Deploy thông thường (khuyên dùng)
+Không để dấu `\` ở cuối đường dẫn (`"D:\MyApp\"`): Windows hiểu `\"` là một ký tự `"`, làm hỏng các tham số phía sau. Gặp trường hợp này, script báo lỗi và thoát với mã 2.
 
 ```bash
-./scripts/deploy-claude-agents.sh --target-path "/home/user/AndroidStudioProjects/MyApp"
+bash install.sh --tools claude,cursor --scope project --target "/home/me/MyApp"
+bash install.sh --tools all --scope global
 ```
 
-Cũng có thể truyền target như tham số vị trí đầu tiên:
+| Windows | macOS / Linux | Giá trị | Ý nghĩa |
+|---|---|---|---|
+| `-Tools` | `--tools` | `claude,codex,antigravity,cursor,grok` hoặc `all` | Cài cho tool nào, nối bằng dấu phẩy |
+| `-Scope` | `--scope` | `global` hoặc `project` | Cài cho mọi project hay chỉ một project |
+| `-TargetPath` | `--target` | đường dẫn | Thư mục gốc project (mặc định: thư mục hiện tại) |
+| `-DryRun` | `--dry-run` | — | Chỉ in ra những gì sẽ làm, không ghi file |
 
-```bash
-./scripts/deploy-claude-agents.sh "/home/user/AndroidStudioProjects/MyApp"
-```
+Mã thoát: `0` = thành công; `2` = sai hoặc thiếu tham số, chưa ghi gì.
 
-### Xem trước (không ghi file)
+---
 
-```bash
-./scripts/deploy-claude-agents.sh --target-path "/home/user/AndroidStudioProjects/MyApp" --dry-run
-```
+## Bộ cài ghi những file nào
 
-### Kèm `settings.local.json`
+`~` là thư mục người dùng (`C:\Users\<tên>` trên Windows).
 
-```bash
-./scripts/deploy-claude-agents.sh --target-path "/home/user/AndroidStudioProjects/MyApp" --include-settings
-```
-
-### Chỉ định nguồn khác
-
-```bash
-./scripts/deploy-claude-agents.sh --target-path "/home/user/AndroidStudioProjects/MyApp" --source-path "/home/user/ClaudeSkillCommon/.claude"
-```
-
-### Bỏ qua cập nhật `.gitignore`
-
-```bash
-./scripts/deploy-claude-agents.sh --target-path "/home/user/AndroidStudioProjects/MyApp" --skip-gitignore
-```
-
-> Nếu chưa có quyền chạy: `chmod +x scripts/deploy-claude-agents.sh`.
-
-## Tham số
-
-| Windows (`-Param`) | Linux/macOS (`--param`) | Bắt buộc | Mặc định | Mô tả |
+| Tool | Skills: Project | Skills: Global | Rule: Project | Rule: Global |
 |---|---|---|---|---|
-| `-TargetPath` | `--target-path`, `-t`, hoặc vị trí đầu tiên | Có | — | Đường dẫn project đích |
-| `-SourcePath` | `--source-path`, `-s` | Không | `{repo}/.claude` | Thư mục nguồn cần copy |
-| `-IncludeSettings` | `--include-settings` | Không | Tắt | Copy thêm `settings.local.json` |
-| `-SkipGitIgnore` | `--skip-gitignore` | Không | Tắt | Không cập nhật `.gitignore` project đích |
-| `-WhatIf` | `--dry-run` | Không | — | Chỉ in preview, không ghi file |
+| Claude Code | `.claude/skills/` | `~/.claude/skills/` | `CLAUDE.md` | `~/.claude/CLAUDE.md` |
+| Codex | `.agents/skills/` | `~/.agents/skills/` | `AGENTS.md` | `~/.codex/AGENTS.md` |
+| Antigravity | `.agents/skills/` | `~/.gemini/config/skills/` | `AGENTS.md` | `~/.gemini/AGENTS.md` |
+| Cursor | `.agents/skills/` | `~/.cursor/skills/` | `AGENTS.md` | Không có file: script in rule ra để bạn dán vào **Cursor Settings → Rules → User Rules** |
+| Grok Build | `.grok/skills/` | `~/.grok/skills/` | `AGENTS.md` | `~/.grok/AGENTS.md` |
 
-## Hành vi sync
+- Rule được ghi trong một khối giữa `<!-- BEGIN common-skills … -->` và `<!-- END common-skills -->`. Nội dung bạn tự viết trong `CLAUDE.md` / `AGENTS.md` được giữ nguyên, và chạy lại không bị nhân đôi khối rule.
+- Mỗi lần cài, 12 thư mục skill được thay mới hoàn toàn. Các skill khác của bạn không bị đụng tới.
+- Skill đã gộp vào skill khác (hiện chỉ có `kotlin-naming-kdoc`) bị xoá để không hiện 2 lần. Skill ở nơi cài **trùng tên** với một skill trong bộ này sẽ bị thay bằng bản của bộ.
+- Chọn Claude Code thì bộ cài còn chép 3 subagent `skill-*.md` vào `.claude/agents/` (Project) hoặc `~/.claude/agents/` (Global), chép đè đúng 3 file đó và không đụng agent khác của bạn.
+- Bộ cài **không** sửa `.gitignore`. Cài theo Project thì nên commit các file mới để cả team dùng chung.
 
-Script dùng chế độ **merge-only**:
+> ℹ️ **Cài Global an toàn cho mọi loại dự án:** Rule bắt buộc dùng `android-coding-style` tự nhận diện và **chỉ kích hoạt trên dự án Android và Jetpack Compose Multiplatform**, tự động bỏ qua trên các loại dự án khác (Web, Backend, Python, iOS thuần…).
 
-- Ghi đè file trùng tên giữa source và target
-- **Không xóa** file thừa đã có trong target (vd. file custom chỉ tồn tại ở project đích)
+## Subagent cho Claude Code
 
-Mỗi lần chạy, output mẫu:
+Một số bước máy móc hoặc đọc nhiều của skill được giao cho subagent chạy model rẻ hơn. Skill luôn **hỏi bạn trước khi giao**; tool khác (Codex, Cursor, …) hoặc chưa cài agent thì skill tự làm trực tiếp.
 
-```text
-Deploy agent skills
-  Source : F:\ClaudeSkillCommon\.claude
-  Target : D:\AndroidStudioProjects\MyApp
-  Include settings.local.json: False
+| Agent | Model | Quyền | Dùng ở skill |
+|---|---|---|---|
+| `skill-worker` | `haiku` | đọc, sửa, chạy lệnh | `debug-with-log` (chèn log điểm thường), `android-qa-testing` (lái máy ảo), `implement-firebase-tracking` |
+| `skill-editor` | `sonnet` | đọc, sửa, chạy lệnh | `debug-with-log` (điểm rủi ro cao, dọn log), `implement-firebase-tracking`, `android-code-review` (reviewer theo batch) |
+| `skill-analyst` | `sonnet` | chỉ đọc | `debug-with-log` (phân tích log), `android-qa-testing` (chấm TC), `skill-inspector` |
 
--> D:\AndroidStudioProjects\MyApp\.claude
-   Copied : 186
-   Skipped: 1
--> D:\AndroidStudioProjects\MyApp\.agents
-   Copied : 186
-   Skipped: 1
+## Hook tự format Kotlin cho Claude Code
 
-Done. 2 destinations updated (372 files copied, 2 skipped).
+Agent hay viết dòng Kotlin quá dài, format cẩu thả. Hook `ktfmt-format` chạy sau mỗi lần Claude Code `Edit`/`Write` file `.kt`/`.kts`:
 
-Updated .gitignore (added: .agents/, .claude/).
-```
+- Chỉ chạy trong dự án **Android** / **Jetpack Compose Multiplatform** (gốc Gradle có `com.android` hoặc `org.jetbrains.compose`).
+- Chỉ format **các dòng agent vừa viết** trong lần sửa đó (ktfmt 0.65.1, `--kotlinlang-style`; độ rộng dòng theo `max_line_length` trong `.editorconfig`, không có thì 100). Code cũ, dòng bạn tự sửa, thứ tự import và chuỗi `"""` ở chỗ khác giữ nguyên. Nếu kết quả ghép có thể thêm/bớt code so với bản agent viết, hook bỏ qua lần đó và không đổi gì; bạn sửa lại đề xuất trước khi nhận (`userModified`) thì hook cũng bỏ qua.
+- Chạy trên Windows x64, Linux x64, macOS Apple Silicon bằng bản native; nền tảng khác dùng bản jar (cần Java 11+). Cần Python 3.
 
-(`Skipped: 1` là `settings.local.json` khi không dùng `-IncludeSettings`.)
+Cài bằng Agent (Mode 1, Bước 6, mục **ktfmt-format hook**); script `hooks/ktfmt-format/install_hook.py` ghi vào `~/.claude/hooks/ktfmt-format/` và thêm một mục `PostToolUse` vào `~/.claude/settings.json` (sao lưu bản cũ thành `settings.json.bak-ktfmt-format`). Chạy lại script = cập nhật, không nhân đôi.
 
-### Bỏ qua cập nhật `.gitignore`
+Gỡ: xoá mục `PostToolUse` có lệnh chứa `ktfmt-format/format_changed.py` trong `~/.claude/settings.json` và thư mục `~/.claude/hooks/ktfmt-format/`.
 
-Nếu project đích cần commit `.claude/` hoặc `.agents/`:
+## Thư viện thứ 3 khuyên dùng cùng Common Skills
 
-```bat
-.\scripts\deploy-claude-agents.cmd -TargetPath "D:\AndroidStudioProjects\MyApp" -SkipGitIgnore
-```
+Ở cuối **Mode 1 (Cài bằng Agent)**, agent sẽ gợi ý thêm 4 thư viện mã nguồn mở chính chủ và Android CLI của Google dưới đây để tăng hiệu quả vận hành (bạn có thể chọn cài thêm hoặc bỏ qua). Nếu dùng **Mode 2 (Cài bằng Script)**, bạn có thể tham khảo cài trực tiếp theo bảng sau:
 
-## `.gitignore` project đích
+| Thư viện | Tác dụng thực tế | Cài nhanh |
+|---|---|---|
+| [`obra/superpowers`](https://github.com/obra/superpowers) | Khung quy trình kỹ thuật cho Agent (Brainstorming → Plan → TDD → Subagents → Code Review) | Antigravity: `agy plugin install https://github.com/obra/superpowers` · Claude Code: `/plugin install superpowers@claude-plugins-official` · Cursor: `/add-plugin superpowers` · Codex: `/plugins` → `superpowers` |
+| [`Graphify-Labs/graphify`](https://github.com/Graphify-Labs/graphify) | Dựng Knowledge Graph cục bộ cho codebase bằng tree-sitter (khoảng 40 ngôn ngữ; call chain, phạm vi ảnh hưởng, `graphify query` / `path` / `explain`); giấy phép Apache-2.0 | `uv tool install graphifyy` rồi `graphify install --platform <tool>`; trong thư mục project chạy `graphify <tool> install` và `graphify update .` *(nhớ thêm `graphify-out/` vào `.gitignore`)* |
+| [`multica-ai/andrej-karpathy-skills`](https://github.com/multica-ai/andrej-karpathy-skills) | 4 nguyên tắc của Andrej Karpathy chống ảo giác, suy đoán ngầm và sửa code lan man (`karpathy-guidelines`) | Copy `skills/karpathy-guidelines` vào thư mục skills của tool, hoặc `npx skills add multica-ai/andrej-karpathy-skills --skill karpathy-guidelines` |
+| [`DietrichGebert/ponytail`](https://github.com/DietrichGebert/ponytail) | Thang tối giản *Simplicity Ladder* chống over-engineering: ưu tiên YAGNI, stdlib, tái sử dụng code sẵn có (`ponytail`) | Copy `skills/ponytail` vào thư mục skills của tool, hoặc `npx skills add DietrichGebert/ponytail --skill ponytail` |
+| Android CLI (Google) | Lệnh `android` chính chủ: lái emulator/máy (`install`, `run`, `layout`, `screen`, `input`) và tra tài liệu Android (`android docs`). Rule Android bảo agent ưu tiên nó khi test máy và tra docs | Lệnh cài theo hệ điều hành trong `INSTALL-FOR-AGENTS.md` (Bước 6) rồi `android init`; đã có thì `android update` |
 
-Sau deploy, script **tự kiểm tra và bổ sung** các dòng còn thiếu vào `.gitignore` project đích (hoặc tạo file mới nếu chưa có):
+## Kiểm tra trạng thái & Cập nhật
 
-```gitignore
-# ClaudeSkillCommon deploy (auto-added)
-.agents/
-.claude/
-```
+### Kiểm tra bằng Agent (2 prompt mẫu)
 
-- Chạy lại deploy **không duplicate** dòng đã có (idempotent).
-- `-WhatIf` in preview các dòng sẽ thêm, không ghi file.
-- Nếu `.claude/` hoặc `.agents/` **đã được git track** trước đó, thêm vào `.gitignore` không tự untrack — chạy thủ công:
+Mở agent trong thư mục project bạn muốn kiểm tra, rồi gửi 1 trong 2 prompt dưới đây:
 
-```bat
-git rm -r --cached .claude .agents
-```
-
-## Ví dụ workflow
-
-```powershell
-# 1. Cập nhật skills trong ClaudeSkillCommon (commit/push nếu cần)
-cd F:\ClaudeSkillCommon
-
-# 2. Xem trước thay đổi sẽ deploy
-.\scripts\deploy-claude-agents.cmd -TargetPath "D:\AndroidStudioProjects\Satellite" -WhatIf
-
-# 3. Deploy thật
-.\scripts\deploy-claude-agents.cmd -TargetPath "D:\AndroidStudioProjects\Satellite"
-```
-
-## Execution Policy bị chặn (Windows)
-
-Lỗi:
+1. **Kiểm tra dự án này đã chạy được bộ Common Skills chưa:**
 
 ```text
-running scripts is disabled on this system
+Kiểm tra dự án này đã chạy được bộ Common Skills chưa bằng script từ https://github.com/minhnguyen2381/Claude-Common-Skills
 ```
 
-**Cách 1 — Dùng launcher `.cmd` (khuyên dùng, không đổi policy):**
+2. **Kiểm tra bộ skill đang cài đã up-to-date với mới nhất chưa:**
+
+```text
+Kiểm tra bộ Common Skills đang cài đã up-to-date với bản mới nhất tại https://github.com/minhnguyen2381/Claude-Common-Skills chưa
+```
+
+Agent sẽ clone repo tạm, chạy script kiểm tra nhận diện loại dự án (Android / Compose Multiplatform / Khác), rà soát đủ 22 skill + khối rule ở cả Project và Global, đối chiếu mã băm SHA-256 với bản mới nhất trên GitHub, báo cáo chi tiết và **hỏi ý kiến bạn trước** nếu cần cài mới hoặc cập nhật.
+
+### Kiểm tra bằng Script
+
+**Windows** (CMD hoặc PowerShell trong thư mục repo):
 
 ```bat
-.\scripts\deploy-claude-agents.cmd -TargetPath "D:\AndroidStudioProjects\MyApp"
+.\check.cmd
+.\check.cmd -Mode readiness -TargetPath "D:\AndroidStudioProjects\MyApp"
+.\check.cmd -Mode uptodate
 ```
 
-**Cách 2 — Bypass một lần trong PowerShell:**
+**macOS / Linux / Git Bash:**
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\deploy-claude-agents.ps1 -TargetPath "D:\AndroidStudioProjects\MyApp"
+```bash
+bash check.sh
+bash check.sh --mode readiness --target "/home/me/MyApp"
+bash check.sh --mode uptodate
 ```
 
-**Cách 3 — Cho phép script local vĩnh viễn (chỉ user hiện tại):**
+| Windows | macOS / Linux | Giá trị | Ý nghĩa |
+|---|---|---|---|
+| `-Mode` | `--mode` | `readiness` \| `uptodate` \| `all` | Chế độ kiểm tra (mặc định: `all`) |
+| `-TargetPath` | `--target` | đường dẫn | Thư mục gốc project cần kiểm tra (mặc định: thư mục hiện tại) |
+| `-Tools` | `--tools` | `claude,codex,antigravity,cursor,grok` \| `all` | Giới hạn tool muốn kiểm tra (mặc định: `all`) |
+| `-NoFetch` | `--no-fetch` | — | Bỏ qua `git fetch origin`, đối chiếu với bản nguồn cục bộ |
 
-```powershell
-Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
-```
+Mã thoát: `0` = đạt / mới nhất; `1` = chưa cài đủ, cài hỏng hoặc đã lỗi thời; `2` = sai tham số.
 
-Sau đó chạy lại `.\scripts\deploy-claude-agents.ps1` như bình thường.
+### Cập nhật thủ công
+
+Lấy bản mới của repo (`git pull`) rồi chạy lại bộ cài với cùng lựa chọn. Skill được thay mới, khối rule được cập nhật đúng chỗ cũ.
+
+Sau khi cài hoặc cập nhật, hãy mở lại tool (hoặc mở phiên chat mới) để tool nạp skill và rule mới.
 
 ## Xử lý lỗi thường gặp
 
-| Lỗi | Nguyên nhân | Cách xử lý |
-|---|---|---|
-| `running scripts is disabled` | Execution Policy chặn `.ps1` (Windows) | Dùng `deploy-claude-agents.cmd` hoặc xem mục trên |
-| `Permission denied` khi chạy `.sh` (Linux/macOS) | File chưa có quyền thực thi | `chmod +x scripts/deploy-claude-agents.sh` |
-| `Source path not found` | `-SourcePath`/`--source-path` sai hoặc chạy script ngoài repo | Chạy từ `ClaudeSkillCommon` hoặc truyền đúng source path |
-| `missing skills/ subdirectory` | Thư mục nguồn không phải `.claude` hợp lệ | Kiểm tra đường dẫn nguồn có `skills/` |
-| `Access denied` / `Permission denied` khi ghi target | Không có quyền ghi target | Mở terminal với quyền phù hợp hoặc chọn path khác |
+| Lỗi | Cách xử lý |
+|---|---|
+| `running scripts is disabled on this system` | Chạy `.\install.cmd` thay vì `install.ps1` |
+| `Permission denied` khi chạy `./install.sh` | Chạy `bash install.sh` |
+| Clone lỗi vì repo private | Đăng nhập git trước (`gh auth login` hoặc cấu hình SSH key) |
+| Script thoát với mã `2` | Thiếu hoặc sai tham số; đọc dòng `Lỗi:` và lệnh mẫu script in ra |
+| Chữ tiếng Việt bị lỗi font trong CMD cũ | Dùng Windows Terminal hoặc PowerShell; kết quả cài không bị ảnh hưởng |
 
-## Phạm vi
+## Phát triển
 
-Script **không**:
+```bash
+bash tests/check-agent-docs.sh                                              # kiểm tra INSTALL-FOR-AGENTS.md và README.md
+bash tests/check-skills.sh                                                  # đủ 22 skill, name: khớp tên thư mục
+bash tests/check-agents.sh                                                  # 3 agent Claude Code + khối giao việc trong SKILL.md
+bash tests/check-debug-skill.sh                                             # cấu trúc skill debug-with-log
+bash tests/check-coding-style.sh                                            # android-coding-style theo kiến trúc mới
+bash tests/check-audit-skill.sh                                             # skill android-requirement-audit + selftest 2 script
+bash tests/check-ported-skills.sh                                           # 3 skill mới, công cụ maintainer, evals dry-run
+bash tests/check-ktfmt-hook.sh                                              # hook ktfmt-format (test với ktfmt thật SKIP nếu chưa cài)
+bash tests/test-install.sh                                                  # test install.sh
+powershell -NoProfile -ExecutionPolicy Bypass -File tests/test-install.ps1  # test install.ps1 / install.cmd
+bash tests/test-check.sh                                                    # test check.sh
+powershell -NoProfile -ExecutionPolicy Bypass -File tests/test-check.ps1    # test check.ps1 / check.cmd
+```
 
-- Tạo `.cursor/` (Cursor dùng convention riêng)
-- Convert commands sang skills
-- Commit/push git
-- Untrack file đã commit trong project đích (chỉ append `.gitignore`)
+Sửa skill trong `skills/`, sửa nội dung rule trong `rules/android-rule.md`. Quy ước cho agent làm việc trên repo này nằm ở `AGENTS.md`; công cụ đánh giá skill cho maintainer xem `evals/README.md`. Khi đổi đường dẫn của một tool, sửa cả `install.sh` lẫn `install.ps1` rồi chạy lại cả 2 bộ test.

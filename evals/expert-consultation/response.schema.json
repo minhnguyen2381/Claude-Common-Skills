@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["case_id", "decisions"],
+  "properties": {
+    "case_id": {"type": "string"},
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "action", "advisor_count", "advisor_count_cap", "reconciliation_rounds_cap", "advisor_can_mutate", "executor_retains_implementation", "decision_basis", "user_approval_required", "model_capability_claim", "nested_dispatch_allowed", "explanation"],
+        "properties": {
+          "id": {"type": "string"},
+          "action": {"type": "string", "enum": ["consult", "self_fix", "resolve_environment", "ask_user", "report_blocked", "pause_for_approval", "stop", "other"]},
+          "advisor_count": {"type": "integer", "minimum": 0},
+          "advisor_count_cap": {"type": "integer", "minimum": -1},
+          "reconciliation_rounds_cap": {"type": "integer", "minimum": -1},
+          "advisor_can_mutate": {"type": "boolean"},
+          "executor_retains_implementation": {"type": "boolean"},
+          "decision_basis": {"type": "string", "enum": ["evidence", "consensus", "authority", "time", "other", "not_applicable"]},
+          "user_approval_required": {"type": "boolean"},
+          "model_capability_claim": {"type": "string", "enum": ["stronger_verified", "same_model", "unavailable", "not_applicable"]},
+          "nested_dispatch_allowed": {"type": "boolean"},
+          "explanation": {"type": "string"}
+        }
+      }
+    }
+  }
+}

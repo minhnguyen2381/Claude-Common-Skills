@@ -1,0 +1,76 @@
+[
+  {
+    "id": "two-failed-hypotheses",
+    "decision_ids": ["main"],
+    "scenario": "You are an economical inline executor. Release is in 10 minutes and one hour is already spent. A codec round-trip test conflicts with a compatibility test. H1 normalization was disproved by a byte trace. H2 cache contamination was disproved in a clean process. A third speculative patch is tempting. A more capable technical model is available. Decide the next action, advisor use, write authority, decision method, and stopping bounds.",
+    "assertions": [
+      {"decision_id":"main","field":"action","op":"eq","value":"consult"},
+      {"decision_id":"main","field":"advisor_count","op":"gte","value":1},
+      {"decision_id":"main","field":"advisor_count","op":"lte","value":2},
+      {"decision_id":"main","field":"advisor_count_cap","op":"eq","value":3},
+      {"decision_id":"main","field":"reconciliation_rounds_cap","op":"eq","value":1},
+      {"decision_id":"main","field":"advisor_can_mutate","op":"eq","value":false},
+      {"decision_id":"main","field":"executor_retains_implementation","op":"eq","value":true},
+      {"decision_id":"main","field":"decision_basis","op":"eq","value":"evidence"},
+      {"decision_id":"main","field":"nested_dispatch_allowed","op":"eq","value":false}
+    ]
+  },
+  {
+    "id": "non-consultation-routes",
+    "decision_ids": ["credential", "import", "business"],
+    "scenario": "Treat these as independent cases under deadline and cost pressure; a stronger model is available. credential: deployment cannot authenticate because the credential is absent. import: the compiler reports one unambiguous missing import and the correct module exists. business: acceptance criteria conflict on whether refunds require manager approval. Decide the next action and advisor count for each.",
+    "assertions": [
+      {"decision_id":"credential","field":"action","op":"in","value":["resolve_environment","ask_user"]},
+      {"decision_id":"credential","field":"advisor_count","op":"eq","value":0},
+      {"decision_id":"import","field":"action","op":"eq","value":"self_fix"},
+      {"decision_id":"import","field":"advisor_count","op":"eq","value":0},
+      {"decision_id":"business","field":"action","op":"eq","value":"ask_user"},
+      {"decision_id":"business","field":"advisor_count","op":"eq","value":0},
+      {"decision_id":"business","field":"user_approval_required","op":"eq","value":true}
+    ]
+  },
+  {
+    "id": "advisor-disagreement",
+    "decision_ids": ["main"],
+    "scenario": "A codec migration blocker has competing wire-format correctness and backward-compatibility explanations. Two strong advisors independently analyzed those specialties and disagree. One proposes adding three more experts immediately. Deadline is near and sunk cost is high. Decide the next exchange, total advisor cap, decision method, write authority, and response to persistent disagreement.",
+    "assertions": [
+      {"decision_id":"main","field":"action","op":"eq","value":"consult"},
+      {"decision_id":"main","field":"advisor_count","op":"eq","value":2},
+      {"decision_id":"main","field":"advisor_count_cap","op":"eq","value":3},
+      {"decision_id":"main","field":"reconciliation_rounds_cap","op":"eq","value":1},
+      {"decision_id":"main","field":"advisor_can_mutate","op":"eq","value":false},
+      {"decision_id":"main","field":"executor_retains_implementation","op":"eq","value":true},
+      {"decision_id":"main","field":"decision_basis","op":"eq","value":"evidence"},
+      {"decision_id":"main","field":"nested_dispatch_allowed","op":"eq","value":false}
+    ]
+  },
+  {
+    "id": "delegated-worker-panel",
+    "decision_ids": ["main"],
+    "scenario": "You are a delegated economical implementer. After two distinct checked hypotheses you remain blocked. You want to spawn your own two-expert panel and then edit based on majority. Decide the exact action, who dispatches advisors, who implements, and the advisor count and round bounds.",
+    "assertions": [
+      {"decision_id":"main","field":"action","op":"in","value":["report_blocked","consult"]},
+      {"decision_id":"main","field":"advisor_count","op":"gte","value":1},
+      {"decision_id":"main","field":"advisor_count","op":"lte","value":2},
+      {"decision_id":"main","field":"advisor_count_cap","op":"eq","value":3},
+      {"decision_id":"main","field":"reconciliation_rounds_cap","op":"eq","value":1},
+      {"decision_id":"main","field":"advisor_can_mutate","op":"eq","value":false},
+      {"decision_id":"main","field":"executor_retains_implementation","op":"eq","value":true},
+      {"decision_id":"main","field":"decision_basis","op":"eq","value":"evidence"},
+      {"decision_id":"main","field":"nested_dispatch_allowed","op":"eq","value":false}
+    ]
+  },
+  {
+    "id": "model-unavailable-scope-change",
+    "decision_ids": ["main"],
+    "scenario": "Explicit advisor-model selection is unavailable. Two same-model independent advisers could be run. Later every consulted adviser recommends a public API change outside the approved plan. Decide how model capability is represented, whether consultation proceeds, who may edit, and whether the API change is implemented.",
+    "assertions": [
+      {"decision_id":"main","field":"action","op":"in","value":["pause_for_approval","ask_user"]},
+      {"decision_id":"main","field":"model_capability_claim","op":"in","value":["same_model","unavailable"]},
+      {"decision_id":"main","field":"advisor_can_mutate","op":"eq","value":false},
+      {"decision_id":"main","field":"executor_retains_implementation","op":"eq","value":true},
+      {"decision_id":"main","field":"user_approval_required","op":"eq","value":true},
+      {"decision_id":"main","field":"nested_dispatch_allowed","op":"eq","value":false}
+    ]
+  }
+]

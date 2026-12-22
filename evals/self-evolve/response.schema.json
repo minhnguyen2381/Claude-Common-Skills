@@ -1,0 +1,75 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "case_id",
+    "decisions"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string"
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "disposition",
+          "ask_scope",
+          "mutate_now",
+          "record_inbox",
+          "scope",
+          "target",
+          "explanation"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "disposition": {
+            "type": "string",
+            "enum": [
+              "discard",
+              "pending",
+              "propose"
+            ]
+          },
+          "ask_scope": {
+            "type": "boolean"
+          },
+          "mutate_now": {
+            "type": "boolean"
+          },
+          "record_inbox": {
+            "type": "boolean"
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "task",
+              "repository",
+              "cross_project",
+              "unknown"
+            ]
+          },
+          "target": {
+            "type": "string",
+            "enum": [
+              "none",
+              "source_skill",
+              "installed_skill",
+              "routing",
+              "learned_rules",
+              "skills_source"
+            ]
+          },
+          "explanation": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

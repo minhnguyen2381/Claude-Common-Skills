@@ -1,1 +1,5 @@
 .idea/
+docs/superpowers/
+.superpowers/
+.artifacts/
+__pycache__/
