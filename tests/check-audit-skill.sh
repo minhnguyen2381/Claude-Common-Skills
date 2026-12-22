@@ -28,6 +28,9 @@ CS="$ROOT/skills/android-coding-style/SKILL.md"
 ! grep -Fq "báo dev chạy \`android-requirement-audit\` trước" "$QA" || err "QA vẫn bắt buộc audit"
 grep -Fq "SRS thiếu" "$QA" || err "QA thiếu mục 'SRS thiếu' chống bịa TC"
 ! grep -Fq "suggest running \`android-requirement-audit\` first" "$CS" || err "coding-style vẫn gợi ý chạy audit"
+for f in "$S/SKILL.md" "$S/scripts/render_audit.py" "$QA"; do
+  ! grep -Eq 'ads_findings|Ads×Android|\| Ads \|' "$f" || err "$f còn nội dung quảng cáo"
+done
 python "$S/scripts/render_audit.py" --selftest >/dev/null || err "render_audit.py --selftest fail"
 python "$ROOT/skills/android-qa-testing/scripts/export_to_excel.py" --selftest >/dev/null || err "export_to_excel.py --selftest fail"
 

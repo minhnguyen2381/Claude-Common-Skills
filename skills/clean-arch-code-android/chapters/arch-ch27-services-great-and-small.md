@@ -28,12 +28,12 @@ Service (SOA, micro-service) **tự nó không phải là kiến trúc**. Kiến
 - **Số micro-service ≈ số lập trình viên**.
 
 ## 🤖 Android mapping (chuyển thể, không có trong sách)
-- **"Module = service" fallacy trên Android**: tách `:feature:liveCameraMain`, `:feature:liveCameraMap`, `:feature:liveCameraSearch`, `:feature:liveCameraWatch` theo màn hình (giống TaxiFinder/Selector). Một yêu cầu cắt ngang như **"camera premium chỉ user premium xem được, free thì xem quảng cáo trước"** sẽ chạm **mọi** module.
+- **"Module = service" fallacy trên Android**: tách `:feature:liveCameraMain`, `:feature:liveCameraMap`, `:feature:liveCameraSearch`, `:feature:liveCameraWatch` theo màn hình (giống TaxiFinder/Selector). Một yêu cầu cắt ngang như **"camera premium chỉ user premium xem được, free thì xem 3 lần/ngày"** sẽ chạm **mọi** module.
 - **Giải theo kiểu "Objects to the rescue"**: một điểm mở rộng ở domain mà mọi màn đều đi qua:
 ```kotlin
 // domain — policy truy cập, mở rộng bằng Strategy
 interface CameraAccessPolicy { suspend fun check(camera: LiveVideo): AccessDecision }
-sealed interface AccessDecision { data object Allowed : AccessDecision; data object NeedsAd : AccessDecision; data object NeedsPremium : AccessDecision }
+sealed interface AccessDecision { data object Allowed : AccessDecision; data object QuotaExceeded : AccessDecision; data object NeedsPremium : AccessDecision }
 
 class WatchCameraUseCase(private val policy: CameraAccessPolicy) {
     suspend operator fun invoke(camera: LiveVideo) = policy.check(camera)

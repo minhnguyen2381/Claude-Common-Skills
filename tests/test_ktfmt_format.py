@@ -308,10 +308,10 @@ class FormatBehaviourTest(unittest.TestCase):
         self.assertEqual(self.read(self.kt), new)
 
     def test_vietnamese_text_is_preserved(self):
-        base = BASE.replace("fun old() {", "// Hiển thị quảng cáo xen kẽ\nfun old() {")
+        base = BASE.replace("fun old() {", "// Hiển thị thông báo xen kẽ\nfun old() {")
         line = '    val message = listOf("Xin chào thế giới", "ưu đãi hôm nay").joinToString(separator = " — ", prefix = "[")'
         text = self.agent_edit(base, base.replace(UGLY + "\n", UGLY + "\n" + line + "\n"))
-        self.assertIn("// Hiển thị quảng cáo xen kẽ", text)
+        self.assertIn("// Hiển thị thông báo xen kẽ", text)
         self.assertIn('"Xin chào thế giới"', text)
         self.assertIn('"ưu đãi hôm nay"', text)
 

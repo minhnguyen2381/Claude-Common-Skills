@@ -94,10 +94,10 @@ Không bao giờ đánh `Pass` cho TC chưa thực sự chạy và verify. Có s
 
 **Không bao giờ tự làm, kể cả khi user nói "gấp":**
 
-- Bấm vào ads thật (AdMob có thể coi là invalid traffic). Chỉ click khi user xác nhận build dùng ad unit test. Ngược lại TC click ads → `Blocked`.
+- Bấm vào nội dung bên thứ ba mở ra ngoài app (banner, nội dung tài trợ, link đối tác). Chỉ bấm khi user xác nhận build dùng dữ liệu test. Ngược lại TC đó → `Blocked`.
 - Bấm xác nhận thanh toán IAP. Được mở tới màn thanh toán rồi Back. Mua thành công → `Blocked`.
 - Gửi / đăng / share nội dung ra ngoài. Chỉ kiểm tới bảng chọn app và intent.
-- Chạy `monkey` ngẫu nhiên (có thể bấm trúng ads, mua, share).
+- Chạy `monkey` ngẫu nhiên (có thể bấm trúng mua hàng, share, nội dung bên thứ ba).
 
 ## 8. Ghi kết quả
 

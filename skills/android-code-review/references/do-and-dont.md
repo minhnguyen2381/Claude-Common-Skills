@@ -719,7 +719,7 @@ The identical defect, judged in three app contexts:
 
 | App context | Severity | Reasoning to write in the finding |
 |---|---|---|
-| Ad-funded utility app, cold start is the KPI, app-open ad shown at launch | CRITICAL | 40 ms on the startup critical path directly costs ad impressions and worsens an already tight start budget |
+| Subscription utility app, cold start is the KPI, paywall shown at launch | CRITICAL | 40 ms on the startup critical path directly costs conversions and worsens an already tight start budget |
 | Internal enterprise tool, launched twice a day by 200 staff | NITPICK | measurable but with no user-visible or business consequence at this scale |
 | Banking app, 5M users, startup already 2.5 s | WARNING | contributes to a known regression trend, but is not the dominant term — worth fixing with the next startup pass |
 

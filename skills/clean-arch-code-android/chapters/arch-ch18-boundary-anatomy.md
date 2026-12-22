@@ -34,7 +34,7 @@ Lúc runtime, vượt ranh giới (boundary crossing) chỉ là **hàm bên này
 | Dạng ranh giới | Android | Chi phí gọi | Chatty? |
 |---|---|---|---|
 | Source-level | Package trong `:app` (`domain` ↔ `data`) | Function call | OK |
-| Deployment | Gradle module / AAR (`:LibAds`, `:core:domain`) | Function call | OK |
+| Deployment | Gradle module / AAR (`:LibBilling`, `:core:domain`) | Function call | OK |
 | Thread | `Dispatchers.IO/Main`, `launchIO {}` | **Không phải ranh giới** | — |
 | Local process | `android:process=":player"`, bound Service + AIDL/Messenger, ContentProvider | Binder IPC + Parcel | Hạn chế |
 | Service | Backend REST (`api.example.com`), Google Maps API | Network (100ms–s) | Tránh: gom batch, cache |

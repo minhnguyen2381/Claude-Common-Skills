@@ -38,16 +38,16 @@ class DetailFragment : Fragment() {
 
 **Dùng khi**: code phải làm việc với nhiều **họ** sản phẩm liên quan và các sản phẩm trong một họ phải đi cùng nhau · muốn tránh phụ thuộc vào class cụ thể.
 
-**Kotlin/Android idiom**: một interface có N hàm `create…`, **hoặc** một Koin module cho mỗi họ, **hoặc** product flavor source set (`src/admob/`, `src/applovin/`) như một abstract factory ở compile-time.
+**Kotlin/Android idiom**: một interface có N hàm `create…`, **hoặc** một Koin module cho mỗi họ, **hoặc** product flavor source set (`src/gms/`, `src/hms/`) như một abstract factory ở compile-time.
 ```kotlin
-interface AdFactory {
-    fun banner(context: Context): BannerAd
-    fun interstitial(): InterstitialAd
-    fun native(): NativeAd
+interface MapServicesFactory {
+    fun mapView(context: Context): AppMapView
+    fun geocoder(): AppGeocoder
+    fun placeSearch(): PlaceSearch
 }
-class AdMobFactory : AdFactory { /* 3 sản phẩm cùng họ AdMob */ }
+class GoogleMapServicesFactory : MapServicesFactory { /* 3 sản phẩm cùng họ Google */ }
 
-val adModule = module { single<AdFactory> { AdMobFactory() } } // đổi họ = đổi 1 dòng
+val mapModule = module { single<MapServicesFactory> { GoogleMapServicesFactory() } } // đổi họ = đổi 1 dòng
 ```
 
 **Không dùng khi**: chỉ có một họ, hoặc các sản phẩm không ràng buộc nhau → mỗi sản phẩm một binding Koin riêng là đủ.

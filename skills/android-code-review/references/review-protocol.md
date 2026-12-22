@@ -75,7 +75,7 @@ review without it produces textbook severities instead of useful ones.
 ## app_context
 - domain: ứng dụng tiện ích quét tài liệu, người dùng phổ thông
 - scale: ~2M MAU, phần lớn thiết bị tầm trung Android 10-14
-- monetization: AdMob (app-open + native), doanh thu phụ thuộc cold start
+- monetization: subscription (paywall ngay sau splash), doanh thu phụ thuộc cold start
 - critical_paths: cold start -> Home -> Scan; mọi thứ chậm ở đây là tiền
 - non_critical: Settings, About, Feedback
 - direction: đang chuyển dần XML -> Compose; màn mới ưu tiên Compose
@@ -84,7 +84,7 @@ review without it produces textbook severities instead of useful ones.
 
 Rules for `app_context`:
 
-- Derive it from evidence (Gradle config, manifest, ad SDK presence, module names, README,
+- Derive it from evidence (Gradle config, manifest, billing SDK presence, module names, README,
   recent commit messages), and mark anything inferred with `?`.
 - If the user stated the app's purpose or constraints in the request, that overrides inference.
 - If it genuinely cannot be determined, write `domain: unknown` explicitly rather than
@@ -221,8 +221,8 @@ Files assigned to you (review ONLY these):
 **Context rule**: every finding carries a `Phù hợp bối cảnh` paragraph judged against the
 `app_context` block above - what this costs *this* app, on which path, at what scale, and
 whether the fix is affordable for this team. Severity is reach x likelihood x cost **for this
-app**, not textbook severity. The same defect is CRITICAL on a cold-start path of an
-ad-funded app and NITPICK in a settings screen of an internal tool. If a principle is
+app**, not textbook severity. The same defect is CRITICAL on a cold-start path of a
+revenue-critical app and NITPICK in a settings screen of an internal tool. If a principle is
 violated with no observable consequence in this app, it is a WARNING at most - and if the
 consequence is genuinely zero, do not report it.
 

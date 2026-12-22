@@ -253,7 +253,7 @@ Base-kit names:
 
 - Files and classes: `XxxFragment`, `XxxFragmentEx.kt`, `XxxViewModel`, `XxxUiState`, `XxxUiEvent`, `XxxContentState`, `XxxDtoModel`, `XxxUiModel`, `XxxEntity`, `XxxDao`, `XxxRepository`/`XxxRepositoryImpl`, `GetAllXxxUseCase`/`DeleteXxxUseCase`/`SaveXxxUseCase`.
 - Mappers: `toDtoModel()` (entity → dto, kept in the entity file; ui → dto, kept in the UiModel file), `toEntity()` (dto → entity, kept in the entity file), `toPresentation()` (dto → ui, kept in the UiModel file).
-- View ids: `tvTitle`, `ivBack`, `btnRetry`, `rvItems`, `layoutEmpty`, `layoutAdsBottom`, `includeEmpty`, `progressBarLoading`.
+- View ids: `tvTitle`, `ivBack`, `btnRetry`, `rvItems`, `layoutEmpty`, `layoutBottomBar`, `includeEmpty`, `progressBarLoading`.
 - Layouts: `fragment_x`, `dialog_x`, `layout_item_x`, `layout_bottom_sheet_x`.
 - UiState fields that hold async state end in `UiState` (`historiesUiState`). Selections are `selectedXxxId`.
 - UiState extensions: `getXxx()` / `isXxx()`. Event dispatcher: `handleUiEvent()`. Synthetic item factories: `createAllXxx()` with `const val ALL_XXX_ID`.
@@ -283,7 +283,7 @@ fun PlayGameDemoFragment.updateMenuPanelState(isMenuPanelVisible: Boolean) { …
 
 // endregion
 
-// region Play Time Gate (overlay hết giờ chơi: xem ad hoặc mua Premium)
+// region Play Time Gate (overlay hết giờ chơi: xin thêm giờ hoặc mua Premium)
 …
 // endregion
 
@@ -356,16 +356,16 @@ Each UI component (a Button, a TextView, a RecyclerView, an included layout) is 
 ```kotlin
 // A branch body becomes a named function; a compound condition becomes canXxx()/isXxx()
 private fun PlayGameDemoFragment.updatePlayTimeGateContentInfo() {
-    val canShowAds = canShowPlayTimeGateAds()
-    binding.includePlayTimeGate.btnPlayFreeWithAds.isVisible = canShowAds
-    if (canShowAds) bindPlayTimeGateAdsContent(AppRemoteConfig.gameDemoPlayTimeMinutes) else bindPlayTimeGateNoAdsContent()
+    val canExtendPlayTime = canExtendDemoPlayTime()
+    binding.includePlayTimeGate.btnExtendPlayTime.isVisible = canExtendPlayTime
+    if (canExtendPlayTime) bindPlayTimeGateExtendContent(AppRemoteConfig.gameDemoPlayTimeMinutes) else bindPlayTimeGatePremiumOnlyContent()
 }
 
-fun PlayGameDemoFragment.canShowPlayTimeGateAds(): Boolean =
-    getDisplayConfig(DEMO_PLAY_TIME_REWARD_CONFIG)?.isOn == true || getDisplayConfig(DEMO_PLAY_TIME_INTER_CONFIG)?.isOn == true
+fun PlayGameDemoFragment.canExtendDemoPlayTime(): Boolean =
+    AppRemoteConfig.isExtendByShareEnabled || AppRemoteConfig.isExtendByInviteEnabled
 ```
 
-- **One level of abstraction per function.** A public function reads as a list of steps; details live in private functions named after their result (`bindPlayTimeGateAdsContent`, not `doPart2`).
+- **One level of abstraction per function.** A public function reads as a list of steps; details live in private functions named after their result (`bindPlayTimeGateExtendContent`, not `doPart2`).
 - **Split when** the function is longer than ~30 lines, nests deeper than 2 levels, needs a comment to separate sections, or does two things you'd join with `And`. A ViewModel `importFolder()` of 200 lines becomes `importFolder()` → `findGameFiles()` → `importGameFile()` → `publishImportResult()`.
 - **Branches:** an `if`/`when` branch longer than ~3 lines, or doing a different job, becomes its own function. A compound condition (`&&` / `||`, null checks on config) becomes `canXxx()` / `isXxx()` / `hasXxx()`.
 - **Guard clauses** with early `return` instead of wrapping the body in `if`.

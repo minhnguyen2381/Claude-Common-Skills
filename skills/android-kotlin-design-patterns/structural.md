@@ -140,7 +140,7 @@ val dataModule = module {
 
 **Dùng khi**: cần interface hẹp, dễ dùng cho một subsystem phức tạp · muốn phân tầng subsystem.
 
-**Android**: Repository (che Room + Retrofit + cache) · lớp bọc SDK quảng cáo/analytics/billing để feature chỉ gọi `ads.showInterstitial(activity)` · `Glide.with(ctx).load(url).into(iv)` · `WorkManager`.
+**Android**: Repository (che Room + Retrofit + cache) · lớp bọc SDK analytics/billing để feature chỉ gọi `billing.launchPurchase(activity, plan)` · `Glide.with(ctx).load(url).into(iv)` · `WorkManager`.
 
 ```kotlin
 class AnalyticsTracker(private val firebase: FirebaseAnalytics, private val appsFlyer: AppsFlyerLib) {
@@ -185,7 +185,7 @@ class AnalyticsTracker(private val firebase: FirebaseAnalytics, private val apps
 **Kotlin idiom**
 ```kotlin
 private val interpreter by lazy { Interpreter(loadModelFile()) }  // virtual proxy: chỉ load model khi dùng
-class HomeFragment : Fragment() { private val ads: AdManager by inject() } // Koin: lazy injection
+class HomeFragment : Fragment() { private val billing: BillingManager by inject() } // Koin: lazy injection
 class PremiumGuard(private val inner: Exporter, private val billing: Billing) : Exporter by inner {
     override fun exportHd(file: File) { check(billing.isPremium) { "Premium only" }; inner.exportHd(file) }
 } // protection proxy

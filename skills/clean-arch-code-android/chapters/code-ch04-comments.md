@@ -69,7 +69,7 @@ if (quota.requiresPaywall(camera, isPremium = state.isPremium)) showPaywall()
   - `@Suppress("MissingPermission") // đã kiểm tra quyền ở isGranted() ngay trên`. Tốt hơn nữa là đưa vào kiểu: chỉ cho gọi khi có `PermissionGranted` token.
 - **Comment xấu thường gặp trong Android**: `// TODO: remove` tồn tại nhiều năm; code `// binding.btnOld.setOnClickListener {...}` bị comment out; comment tiếng Việt kiểu "Khai báo ngoài init block" (mumbling, app mẫu có trong `LiveCameraSearchResultViewModel`); KDoc `/** Get data */ fun getData()`.
 - **Log là "comment chạy được"**: `Timber.tag("testAPI").d(...)` để lại sau khi debug là *noise*. Xóa, hoặc dùng tag/level có chủ đích.
-- **KDoc** chỉ cần cho API "public" của module dùng chung (`:LibAds`, `:permissionx`, `:core:*`), không cần cho từng ViewModel nội bộ.
+- **KDoc** chỉ cần cho API "public" của module dùng chung (`:LibBilling`, `:permissionx`, `:core:*`), không cần cho từng ViewModel nội bộ.
 - **Lint hỗ trợ**: dùng detekt rule `CommentOverPrivateFunction`, `ForbiddenComment` (bắt `TODO:`/`FIXME:` không kèm ticket) để cưỡng chế.
 
 ## Key Takeaways

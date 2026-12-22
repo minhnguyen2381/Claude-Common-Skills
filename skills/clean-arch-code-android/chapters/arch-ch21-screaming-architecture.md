@@ -46,7 +46,7 @@ core/ (base, di, util, designsystem)
   - **Jetpack Navigation**: bọc sau interface `Navigator` (app mẫu đã làm). ViewModel/UseCase không biết `NavController`.
   - **Koin**: chỉ xuất hiện trong `di/` và Fragment (`by viewModel()`); UseCase/Repository dùng constructor thuần.
   - **Firebase Remote Config / Analytics**: bọc sau `ConfigProvider` / `AnalyticsLogger` interface để test và để đổi vendor.
-  - **Ads SDK**: nằm trong `:LibAds`, không lan vào domain.
+  - **Billing SDK**: nằm trong `:LibBilling`, không lan vào domain.
 - **Testable**: `./gradlew :app:testDebugUnitTest` chạy UseCase với fake repository, không Robolectric, không emulator. app mẫu mới có `ExampleUnitTest.kt` và một vài test trong `data/domain/feature/util`. Thước đo screaming architecture thực tế là mỗi use case có test JVM thuần.
 
 ## Key Takeaways

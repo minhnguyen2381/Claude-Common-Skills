@@ -38,7 +38,7 @@ real-device log loop for bugs). Every number traces back to a checklist item or 
 | Agent coding (wall-clock) per item | S 5–10 min · M 15–30 min · L 30–60 min |
 | Human coding per item (1 day = 8 h) | S 0.5–1 h · M 2–4 h · L 8 h |
 | Human bug investigation (repro + debug) | Reproducible 2–4 h · Intermittent 6–16 h |
-| Manual test per case | Simple UI 2–5 · Needs reinstall/clear data/network/remote config/ads/tracking check 5–10 · Real device + 3rd-party app 10–15 min · Case with a wait (capping, timeout) or multi-screen sweep: real minutes |
+| Manual test per case | Simple UI 2–5 · Needs reinstall/clear data/network/remote config/tracking check 5–10 · Real device + 3rd-party app 10–15 min · Case with a wait (capping, timeout) or multi-screen sweep: real minutes |
 | Bug log-loop round (other agent adds logs 10–15 + build & reproduce on real device 15–30 + copy log back 5 min) | 30–50 min |
 | Fix-loop round (1 review round + agent code S + retest P1 cases of the M/L items and items touched by blocking questions) | sum those parts |
 
@@ -65,7 +65,7 @@ Self test row, so both tables compare.
 
 - **Size:** `S` one place, no new state (text, icon, string, log event, flag check) · `M` new UI
   part or logic over 2–4 files (nav change, list item, remote-config wiring, dialog) · `L` new
-  screen/flow, ad slot with fallback states, lifecycle/async work, or ≥5 files.
+  screen/flow, third-party view with fallback states, lifecycle/async work, or ≥5 files.
 - **Checklist status:** `Chắc chắn` (must be done; still counted when it waits for an asset —
   note what is missing) · `Tùy Q#` (may not be needed, depends on an answer) · `Tùy log` (bug:
   depends on which hypothesis the log loop confirms).

@@ -71,7 +71,7 @@ if (state.canLoadMore) loadMore()          // val canLoadMore get() = !isLoading
 ```
 - **Boundary condition +1** trong paging: `pageIndex` 0-based phía app vs `page` 1-based phía API. Gom việc chuyển đổi vào **một chỗ** (`toApiPage()` trong `RepositoryImpl`), không rải `+ 1` trong ViewModel.
 - **Temporal coupling Android**: `adapter.setListener(this)` phải gọi trước `binding.rv.adapter = adapter`; `initView()` trước `settingEvent()`. Đưa vào một hàm `setupList()` để thứ tự nằm trong cấu trúc, hoặc truyền listener qua constructor nếu quy ước team cho phép (app mẫu quy định *không* truyền listener qua constructor adapter; khi đó gom thứ tự vào `initView()`).
-- **Tên phản ánh side effect**: `fun loadData()` vừa load vừa log analytics vừa show ad thì đặt tên đúng hoặc tách.
+- **Tên phản ánh side effect**: `fun loadData()` vừa load vừa log analytics vừa show dialog thì đặt tên đúng hoặc tách.
 
 ## Key Takeaways
 1. Code tốt vẫn có thể sạch hơn; áp Boy Scout Rule.

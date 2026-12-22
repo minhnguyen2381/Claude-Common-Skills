@@ -170,7 +170,7 @@ Detailed pattern rules live in `architecture-guide.md`. This section is the chec
 - [ ] **Inner classes**: non-static inner classes / anonymous listeners holding the outer
       class beyond its lifetime?
 - [ ] **Listeners/Callbacks**: registered but never unregistered (sensors, broadcast
-      receivers, `ViewTreeObserver`, ad callbacks, `LocationManager`)?
+      receivers, `ViewTreeObserver`, SDK callbacks, `LocationManager`)?
 - [ ] **View references**: `View`/`Binding` stored in a field that outlives the view?
 - [ ] **Coroutine scopes**: `GlobalScope` or a custom `CoroutineScope` created without a
       matching `cancel()`?
@@ -419,7 +419,7 @@ scale does it run at, what is the team's capacity?
 Ask, in order:
 
 1. **What does this change cost *this* app?** A 200 ms extra allocation is noise in an
-   internal admin tool and a revenue defect in an ad-funded app with a 3-second launch
+   internal admin tool and a revenue defect in a consumer app with a 3-second launch
    budget. Severity must reflect the app, not the textbook.
 2. **Does the reach match the risk?** A defect on the main flow of a 5M-user app outranks a
    perfect-looking issue on a settings screen behind two taps.

@@ -39,7 +39,7 @@ Phép thử hai cực đoan:
 
 ## 🤖 Android mapping (chuyển thể, không có trong sách)
 - **Scope vs shape trên Android**: yêu cầu "thêm nguồn dữ liệu offline (Room) cho màn danh sách" có scope nhỏ. Nếu ViewModel gọi thẳng Retrofit `ApiInterface` thì shape lại lệch, vì phải sửa ViewModel, Fragment và state. Nếu ViewModel phụ thuộc vào `Repository` interface thì chỉ cần sửa `RepositoryImpl`.
-- **Urgent nhưng không important**: đổi màu nút hay A/B test vị trí quảng cáo. **Important nhưng không urgent**: tách `CommonViewModel` đang phình to, chuyển interface repository sang domain.
+- **Urgent nhưng không important**: đổi màu nút hay A/B test vị trí banner khuyến mãi. **Important nhưng không urgent**: tách `CommonViewModel` đang phình to, chuyển interface repository sang domain.
 - Cách "fight" thực tế: gắn mỗi task refactor vào một feature cụ thể ("để thêm X nhanh, cần tách Y trước"), thay vì xin một sprint refactor chung chung.
 
 ## Key Takeaways

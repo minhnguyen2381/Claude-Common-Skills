@@ -408,4 +408,4 @@ Before writing an architecture finding, answer all four:
 3. **Is the fix proportionate?** A boundary violation in a new file is cheap to fix; the same
    violation inherited from 30 existing files is a WARNING with a note that it is systemic.
 4. **Does it fit the app's context (6.4)?** A one-screen internal tool and a 5M-user
-   ad-funded app do not warrant the same layering.
+   consumer app do not warrant the same layering.

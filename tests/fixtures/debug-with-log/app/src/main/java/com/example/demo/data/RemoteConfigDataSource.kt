@@ -10,7 +10,7 @@ class RemoteConfigDataSource {
         fetchCompleted = true
     }
 
-    fun isAdEnabled(configKey: String): Boolean {
+    fun isFeatureEnabled(configKey: String): Boolean {
         if (!fetchCompleted) return false
         return rawFlags[configKey] ?: true
     }

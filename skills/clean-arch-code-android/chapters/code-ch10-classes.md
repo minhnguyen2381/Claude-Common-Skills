@@ -42,7 +42,7 @@ Class phải **nhỏ**, nhưng nhỏ đo bằng **số trách nhiệm**, không 
 - **25-word test cho class Android thực tế**:
   - `CommonViewModel`: "quản lý categories, templates, famous places, live cameras **và** premium status **và** vị trí GPS…" nên có nhiều trách nhiệm. Tách holder/repository theo actor (xem arch-ch07).
   - `XxxFragment` + `XxxFragmentEx` + `XxxViewModel` (app mẫu) là cách tách theo trách nhiệm hiển thị / tương tác / trạng thái.
-- **Weasel words trên Android**: `AppManager`, `DataManager`, `AdsHelper`, `Utils.kt` 1000 dòng. Đặt tên theo trách nhiệm: `InterstitialScheduler`, `PlaceSearchHistory`, `PhoneNumberFormatter`.
+- **Weasel words trên Android**: `AppManager`, `DataManager`, `BillingHelper`, `Utils.kt` 1000 dòng. Đặt tên theo trách nhiệm: `PaywallScheduler`, `PlaceSearchHistory`, `PhoneNumberFormatter`.
 - **Cohesion trong ViewModel**: nếu ViewModel có `searchJob`, `parentSearchJob`, `mutex` chỉ dùng cho search, và `historyList` chỉ dùng cho lịch sử, thì tách `SearchPager` (class thường, test được) mà ViewModel ủy quyền.
 - **Organizing for change (OCP) kiểu Android**:
 ```kotlin

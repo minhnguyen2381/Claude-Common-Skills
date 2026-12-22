@@ -58,7 +58,7 @@ Kiến trúc tốt hỗ trợ **use cases, operation, development, deployment**.
   | Deployment | Gradle module (`:feature:liveCamera`, `:core:domain`), Dynamic Feature Module |
   | Service | Logic chạy ở backend / Cloud Function; app chỉ gửi DTO; hoặc tách process (`android:process`) cho service nặng |
   Bắt đầu ở mức source nhưng giữ quy tắc import (domain không import data/feature) để khi cần có thể tách module trong một buổi chiều.
-- **Conway trên Android**: nếu có team riêng cho ads/monetization thì `:LibAds` là module riêng; đó là đúng quy luật.
+- **Conway trên Android**: nếu có team riêng cho monetization thì `:LibBilling` là module riêng; đó là đúng quy luật.
 
 ## Key Takeaways
 1. Tách theo cả layer (ngang) lẫn use case (dọc).

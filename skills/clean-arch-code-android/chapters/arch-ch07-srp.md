@@ -44,7 +44,7 @@ Sau:     EmployeeData (DS)
 Mỗi class có thể có nhiều private method. "Một class một method" là hiểu lầm.
 
 ## 🤖 Android mapping (chuyển thể, không có trong sách)
-- **Actors của một app Android**: Product/UX (UI, flow màn hình), Growth/Monetization (ads, IAP, remote config), Backend/API team (DTO, endpoint), Data/Analytics (event log).
+- **Actors của một app Android**: Product/UX (UI, flow màn hình), Growth/Monetization (IAP, paywall, remote config), Backend/API team (DTO, endpoint), Data/Analytics (event log).
 - **Smell trong app mẫu**: `CommonViewModel` quản lý categories, templates, famous places, live cameras, premium status và GPS location. Đó là ít nhất 3 actor (content, monetization, location). Đổi logic premium có thể làm hỏng smart-loading categories.
 - Cách tách theo SRP:
 ```kotlin

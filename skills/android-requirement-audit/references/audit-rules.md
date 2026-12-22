@@ -3,7 +3,7 @@
 ## Kê inventory
 
 Mỗi màn kê:
-- **Phần tử:** nút, text/tiêu đề, input, icon, ảnh, danh sách, vùng ads, điều hướng (back, tab, toolbar).
+- **Phần tử:** nút, text/tiêu đề, input, icon, ảnh, danh sách, điều hướng (back, tab, toolbar).
 - **Trạng thái chuẩn (bắt buộc, script kiểm):** đặt tên bắt đầu đúng bằng `Mặc định`, `Rỗng`, `Đang tải`, `Lỗi`, `Mất mạng`. Không áp dụng thì ghi vào `states_na` kèm lý do ngắn.
 - **Trạng thái có điều kiện:** quyền bị từ chối, disabled, dialog / bottom sheet, premium / không premium, text dài. Dialog/bottom sheet là trạng thái của màn cha, ảnh để trong `images` của màn cha.
 - `source`: thấy ở đâu (SRS / Design / Cả hai); không nguồn nào nói tới → `Không có` (và phải có đề xuất).

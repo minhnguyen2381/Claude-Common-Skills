@@ -36,9 +36,9 @@ Deploy options: 1 jar/ô  |  5 jar theo tầng  |  2 jar (UI side / rest)
 ```
 
 ## 🤖 Android mapping (chuyển thể, không có trong sách)
-Áp quy trình cho một app kiểu app mẫu (map/camera/phone locator, có premium và ads):
-1. **Actors**: End-user (xem camera/street view/tra số), Purchaser (mua premium IAP), Monetization team (ads placement, remote config), Content admin (cập nhật camera/famous places qua backend).
-2. **Use cases** (ví dụ): Browse cameras by category · Search cameras · Watch camera · View street view 360 · Lookup phone number · Purchase premium · Restore purchase · Show interstitial at checkpoint.
+Áp quy trình cho app mẫu (map/camera/phone locator, có premium):
+1. **Actors**: End-user (xem camera/street view/tra số), Purchaser (mua premium IAP), Monetization team (paywall, remote config), Content admin (cập nhật camera/famous places qua backend).
+2. **Use cases** (ví dụ): Browse cameras by category · Search cameras · Watch camera · View street view 360 · Lookup phone number · Purchase premium · Restore purchase · Show paywall at checkpoint.
    - **Abstract use case**: `Browse Catalog` (danh mục + paging + filter) cho LiveCamera, StreetView famous places, Templates. Sách khuyên **nhận ra** sự giống nhau; arch-ch16 nhắc **cẩn thận duplication giả**. Chỉ trừu tượng phần policy chung (paging/filter), không gộp màn hình.
 3. **Component architecture (Gradle, khi đủ lớn)**:
 ```
@@ -49,7 +49,7 @@ Deploy options: 1 jar/ô  |  5 jar theo tầng  |  2 jar (UI side / rest)
 :core:catalog       (abstract Browse Catalog: PagingPolicy, CatalogFilter)
 :core:domain        (entities, repository interfaces)
 :core:data          (Retrofit, Room, DataStore impls)
-:LibAds             (Monetization actor)
+:LibBilling         (Monetization actor)
 :app                (Main: Koin, Application, MainActivity, nav graph)
 ```
    Hoặc **giữ một `:app`** nhưng tổ chức package đúng như trên ("tách khi build, gộp khi deploy"). Tách module khi build chậm hoặc có team riêng.

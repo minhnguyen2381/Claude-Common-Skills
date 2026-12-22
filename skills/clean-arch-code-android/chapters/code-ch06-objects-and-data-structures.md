@@ -50,9 +50,9 @@ BufferedOutputStream bos = ctxt.createScratchFileStream(classFileName);
 |---|---|
 | `UiState`, `DtoModel`, Room `@Entity`, Request/Response | `data class` (DS) |
 | Tập trạng thái cố định, thêm nhiều cách xử lý (render, log, analytics) | `sealed` + `when` |
-| Nhiều biến thể, thêm biến thể thường xuyên (map provider, ad network, player type) | interface + polymorphism |
+| Nhiều biến thể, thêm biến thể thường xuyên (map provider, payment provider, player type) | interface + polymorphism |
 | Quy tắc nghiệp vụ (quota, premium) | class có hành vi, giấu data (`LookupQuota.canLookup()`) |
-- **Hybrid trên Android**: `data class LiveVideoUiModel(...)` vừa có field public vừa có `fun shouldShowAd(isPremium: Boolean, count: Int): Boolean` đọc 5 field. Tách rule vào domain (`AdPolicy`), giữ UiModel là DS thuần. Room `@Entity` có method `isExpired()` gọi `System.currentTimeMillis()` cũng là hybrid kiểu Active Record.
+- **Hybrid trên Android**: `data class LiveVideoUiModel(...)` vừa có field public vừa có `fun shouldShowPaywall(isPremium: Boolean, count: Int): Boolean` đọc 5 field. Tách rule vào domain (`PaywallPolicy`), giữ UiModel là DS thuần. Room `@Entity` có method `isExpired()` gọi `System.currentTimeMillis()` cũng là hybrid kiểu Active Record.
 - **Law of Demeter / train wreck**:
 ```kotlin
 // ❌ Fragment đào sâu

@@ -218,12 +218,12 @@ Invoke-Installer $E "-Tools codex,cursor -Scope project -TargetPath `"$($E.Proj)
 Assert-True $E 'không tạo .claude\agents' { -not (Test-Path -LiteralPath (Join-Path $E.Proj '.claude\agents')) }
 
 $script:Case = 'keeps_other_agents'; $E = New-TestEnv
-$ad = Join-Path $E.Proj '.claude\agents'; New-Item -ItemType Directory -Force -Path $ad | Out-Null
-[IO.File]::WriteAllText((Join-Path $ad 'my-agent.md'), 'mine'); [IO.File]::WriteAllText((Join-Path $ad 'skill-worker.md'), 'old'); [IO.File]::WriteAllText((Join-Path $ad 'worker.md'), 'mine')
+$agentDir = Join-Path $E.Proj '.claude\agents'; New-Item -ItemType Directory -Force -Path $agentDir | Out-Null
+[IO.File]::WriteAllText((Join-Path $agentDir 'my-agent.md'), 'mine'); [IO.File]::WriteAllText((Join-Path $agentDir 'skill-worker.md'), 'old'); [IO.File]::WriteAllText((Join-Path $agentDir 'worker.md'), 'mine')
 Invoke-Installer $E "-Tools claude -Scope project -TargetPath `"$($E.Proj)`""
-Assert-True $E 'giữ agent khác' { [IO.File]::ReadAllText((Join-Path $ad 'my-agent.md')) -eq 'mine' }
-Assert-True $E 'giữ worker.md của người dùng' { [IO.File]::ReadAllText((Join-Path $ad 'worker.md')) -eq 'mine' }
-Assert-True $E 'chép đè skill-worker' { [IO.File]::ReadAllText((Join-Path $ad 'skill-worker.md')) -match '(?m)^model: haiku' }
+Assert-True $E 'giữ agent khác' { [IO.File]::ReadAllText((Join-Path $agentDir 'my-agent.md')) -eq 'mine' }
+Assert-True $E 'giữ worker.md của người dùng' { [IO.File]::ReadAllText((Join-Path $agentDir 'worker.md')) -eq 'mine' }
+Assert-True $E 'chép đè skill-worker' { [IO.File]::ReadAllText((Join-Path $agentDir 'skill-worker.md')) -match '(?m)^model: haiku' }
 
 $script:Case = 'agents_dry_run'; $E = New-TestEnv
 Invoke-Installer $E "-Tools claude -Scope project -TargetPath `"$($E.Proj)`" -DryRun"

@@ -39,13 +39,13 @@ Ba nguyên tắc quyết định **class nào thuộc component nào**: REP, CCP
 ## Worked Example
 Dự án app mới (1 team):
 - Giai đoạn 1: ưu tiên CCP, gom theo feature (`feature/liveCamera/*`) vì mọi thay đổi xảy ra trong một chỗ.
-- Giai đoạn 2: team khác muốn dùng phần ads, nên tách `:LibAds` có version (REP) và chỉ chứa thứ luôn dùng cùng nhau (CRP).
-- Giai đoạn 3: app thứ hai chỉ cần interstitial, không cần native ads. CRP gợi ý tách tiếp `:ads-interstitial`, `:ads-native`.
+- Giai đoạn 2: team khác muốn dùng phần billing, nên tách `:LibBilling` có version (REP) và chỉ chứa thứ luôn dùng cùng nhau (CRP).
+- Giai đoạn 3: app thứ hai chỉ cần subscription, không cần mua một lần. CRP gợi ý tách tiếp `:billing-subscription`, `:billing-one-time`.
 
 ## 🤖 Android mapping (chuyển thể, không có trong sách)
 - **CCP → package-by-feature**: app mẫu đã gom `feature/{name}/` (Fragment, FragmentEx, ViewModel, adapter, dialog), nên thay đổi một màn chỉ chạm một thư mục. Nhưng `data/model/liveVideo/*UiModel` lại nằm ở `data`, tách xa feature, nên mỗi đổi UI phải chạm hai nơi. Gợi ý: UiModel và mapper `toPresentation()` nên ở cạnh feature/presentation.
 - **CRP → module `:core:ui` bị nhồi**: nếu `:core:ui` chứa cả BlurView glass effect, YouTube player, map utils thì mọi feature kéo theo các lib nặng đó. Hãy tách `:core:ui-media`, `:core:ui-map`.
-- **REP → `:LibAds`, `:permissionx`**: nếu dùng chung giữa nhiều app của công ty, publish lên Maven nội bộ hoặc JitPack có version (`libads:1.4.2`) cùng CHANGELOG, thay vì copy source module.
+- **REP → `:LibBilling`, `:permissionx`**: nếu dùng chung giữa nhiều app, publish lên Maven nội bộ hoặc JitPack có version (`libbilling:1.4.2`) cùng CHANGELOG, thay vì copy source module.
 - Bảng chọn nhanh:
 | Tình huống | Ưu tiên |
 |---|---|

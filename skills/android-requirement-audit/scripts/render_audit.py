@@ -203,19 +203,6 @@ def check(data, base_dir):
     return errors
 
 
-def count_ads_red(data, base_dir, errors):
-    ref = data.get("ads_findings", "")
-    if not ref:
-        return None
-    try:
-        with open(os.path.join(base_dir, ref), encoding="utf-8") as f:
-            findings = json.load(f).get("findings", [])
-    except (OSError, ValueError) as e:
-        errors.append(f"không đọc được `ads_findings` {ref}: {e}")
-        return None
-    return sum(f.get("severity") == "🔴" for f in findings)
-
-
 def cell(text):
     return str(text).replace("|", "\\|").replace("\n", " ")
 
@@ -277,7 +264,7 @@ def recent_changes(data):
     return [f"## Thay đổi gần nhất ({day_month(latest)})", *out, ""]
 
 
-def render(data, ads_red):
+def render(data):
     live = [p for p in data["proposals"] if not p.get("removed")]
     pending = [p for p in live if not p.get("decisions")]
     live_acs = [a for a in data["acceptance"] if not a.get("removed")]
@@ -294,8 +281,6 @@ def render(data, ads_red):
         missing = sum(1 for s in data["inventory"] if not s.get("images"))
         summary += f" · Thiếu ảnh: {missing} màn" if missing else ""
     lines = [f"# Audit yêu cầu — {data['app']} · {shown}", summary]
-    if ads_red is not None:
-        lines.append(f"Ads: {ads_red} điểm 🔴 — chốt theo `{data['ads_findings']}`")
     lines.append("")
     lines += recent_changes(data)
     order = {s["screen"]: i for i, s in enumerate(data["inventory"])}
@@ -328,12 +313,11 @@ def run(json_path, out_path=None):
         sys.exit(f"Không đọc được {json_path}: {e}")
     base = os.path.dirname(os.path.abspath(json_path))
     errors = check(data, base)
-    ads_red = None if errors else count_ads_red(data, base, errors)
     if errors:
         sys.exit("acceptance.json chưa hợp lệ:\n- " + "\n- ".join(errors))
     out_path = out_path or os.path.join(base, "audit.md")
     with open(out_path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(render(data, ads_red))
+        f.write(render(data))
     print(f"Đã dựng {out_path}")
 # endregion
 
@@ -342,7 +326,7 @@ def sample():
     states = [{"id": f"LIST-S0{i}", "kind": "Trạng thái", "name": n, "source": "SRS"}
               for i, n in enumerate(("Mặc định", "Rỗng", "Đang tải", "Lỗi"), 1)]
     return {
-        "app": "Gallery", "date": "2026-12-02", "design_dir": "design", "ads_findings": "",
+        "app": "Gallery", "date": "2026-12-02", "design_dir": "design",
         "inventory": [{"screen": "Danh sách", "images": ["list.png"], "items": [
             {"id": "LIST-E01", "kind": "Phần tử", "name": "Nút Chọn nhiều", "source": "Cả hai"},
             *states,
@@ -377,7 +361,7 @@ def selftest():
 
         base = sample()
         assert errs(base) == "", errs(base)
-        md = render(base, None)
+        md = render(base)
         assert "Cần bạn quyết: 1 đề xuất (1 chặn) · 1 tiêu chí nghiệm thu" in md, md
         assert "| **A ★** | Empty state + nút Thử lại | Rõ ràng | Cần thêm ảnh |" in md, md
         assert "## Chặn — phải chốt trước khi code" in md and "Đã chốt" not in md, md
@@ -394,7 +378,7 @@ def selftest():
              "criterion": "Khi mất mạng thì app tự thử lại sau 10 giây",
              "kind": "Chức năng", "source": "ĐX-01"}]
         assert errs(done) == "", errs(done)
-        md = render(done, None)
+        md = render(done)
         assert "Đã chốt hết · 2 tiêu chí nghiệm thu" in md, md
         assert "- **Đã chốt:** C — Tự thử lại mỗi 10s (02/12, đổi từ A ngày 25/11, lý do: đã có ảnh)" in md, md
         assert "## Thay đổi gần nhất (02/12)" in md and "- ĐX-01: AC-02 → AC-03" in md, md
@@ -422,18 +406,14 @@ def selftest():
         nodesign["design_dir"] = ""
         nodesign["inventory"][0]["images"] = []
         assert errs(nodesign) == "", errs(nodesign)
-        assert "· Không có design" in render(nodesign, None)
+        assert "· Không có design" in render(nodesign)
 
-        with open(os.path.join(d, "ads.json"), "w", encoding="utf-8") as f:
-            json.dump({"findings": [{"severity": "🔴"}, {"severity": "🔴"}, {"severity": "🟡"}]}, f, ensure_ascii=False)
-        withads = copy.deepcopy(base)
-        withads["ads_findings"] = "ads.json"
         src = os.path.join(d, "acceptance.json")
         with open(src, "w", encoding="utf-8") as f:
-            json.dump(withads, f, ensure_ascii=False)
+            json.dump(base, f, ensure_ascii=False)
         run(src)
         with open(os.path.join(d, "audit.md"), encoding="utf-8") as f:
-            assert "Ads: 2 điểm 🔴 — chốt theo `ads.json`" in f.read()
+            assert "# Audit yêu cầu — Gallery" in f.read()
     print("SELFTEST OK")
 
 

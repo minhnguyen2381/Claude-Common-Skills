@@ -19,11 +19,11 @@ class HomeFragment(
         if (isReturningFromSettings) {
             isReturningFromSettings = false
         }
-        viewModel.refreshNativeAdOnResume()
-        renderNativeAd(viewModel.uiState.value.isNativeAdVisible)
+        viewModel.refreshPromoOnResume()
+        renderPromo(viewModel.uiState.value.isPromoVisible)
     }
 
-    private fun renderNativeAd(visible: Boolean) {
-        // Render native ad container visibility = visible
+    private fun renderPromo(visible: Boolean) {
+        // Render promo container visibility = visible
     }
 }

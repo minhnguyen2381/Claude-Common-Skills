@@ -24,7 +24,7 @@ DRY and KISS collide, KISS wins; when DRY and YAGNI collide, YAGNI wins.
 
 **2. Every finding is judged against this app's context.** What kind of app is this, who uses
 it, at what scale, how does it earn, where are its critical paths, and what can this team
-actually afford to change? The same defect is CRITICAL on the cold-start path of an ad-funded
+actually afford to change? The same defect is CRITICAL on the cold-start path of a revenue-critical
 app and NITPICK in the settings screen of an internal tool. Severity is reach × likelihood ×
 cost *for this app*, never textbook severity. A finding must also answer whether the approach
 is still appropriate for the project's current direction — extending a library the project is
@@ -114,7 +114,7 @@ much a defect *matters*.
 
 - What the app does and who its users are
 - Scale — user count, device profile, Android version spread
-- How it earns (ads / IAP / subscription / internal tool) and what that makes expensive
+- How it earns (IAP / subscription / internal tool) and what that makes expensive
 - Critical paths where latency or a crash costs real money, and areas where it does not
 - The project's current direction (XML → Compose migration, a library being retired, a
   module split in progress)

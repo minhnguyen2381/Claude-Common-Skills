@@ -54,7 +54,7 @@ val dataModule = module { singleOf(::LiveVideoRepositoryImpl) bind LiveVideoRepo
 | By feature | `liveCamera/` chứa Fragment+VM+UseCase+Repo | Hét domain, dễ Périphérique nếu mọi thứ public |
 | Ports & adapters | `:core:domain` + `:core:data` + `:app` | Tốt; cẩn thận Périphérique trong `:core:data` |
 | By component | `:feature:camera` chứa domain+data nội bộ `internal`, chỉ expose `CameraComponent`/Koin module + UI entry | Compiler cưỡng chế mạnh nhất |
-- **Périphérique trong Android**: một module `:data` chứa cả `NetworkModule`, `RoomModule`, `AdsManager`, `AnalyticsHelper`; `AdsManager` gọi thẳng `Room` DAO để đếm lượt hiển thị. Hãy đi qua domain (`AdImpressionCounter` interface).
+- **Périphérique trong Android**: một module `:data` chứa cả `NetworkModule`, `RoomModule`, `BillingManager`, `AnalyticsHelper`; `BillingManager` gọi thẳng `Room` DAO để đếm lượt dùng thử. Hãy đi qua domain (`TrialUsageCounter` interface).
 - **Đặt tên theo ubiquitous language**: `LiveVideos` / `SearchHistory` thay vì `LiveVideoRepository` là tùy chọn; quan trọng hơn là method nói ngôn ngữ nghiệp vụ (`nearest()`, `mostViewed()`).
 
 ## Key Takeaways

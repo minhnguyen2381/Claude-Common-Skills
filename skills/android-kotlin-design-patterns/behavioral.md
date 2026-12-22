@@ -258,9 +258,9 @@ abstract class BaseFragment<VB : ViewBinding>(private val inflate: (LayoutInflat
 }
 ```
 
-**Bẫy**: base class "làm mọi thứ" — toolbar, loading, error dialog, ads… bật/tắt bằng flag hoặc hook trả `null` → màn không dùng vẫn kéo theo (vi phạm ISP; vi phạm LSP khi subclass phải tắt hành vi cha). Phân loại theo **số màn dùng**:
+**Bẫy**: base class "làm mọi thứ" — toolbar, loading, error dialog, paywall… bật/tắt bằng flag hoặc hook trả `null` → màn không dùng vẫn kéo theo (vi phạm ISP; vi phạm LSP khi subclass phải tắt hành vi cha). Phân loại theo **số màn dùng**:
 - Mọi màn đều cần (inflate binding, `screen_view`) → bước trong khung base class.
-- Chỉ một số màn (error dialog, toolbar, banner ads) → composition, màn nào cần thì gọi:
+- Chỉ một số màn (error dialog, toolbar, banner khuyến mãi) → composition, màn nào cần thì gọi:
 ```kotlin
 fun Fragment.showErrorDialogOn(errors: Flow<String>) {
     viewLifecycleOwner.lifecycleScope.launch {

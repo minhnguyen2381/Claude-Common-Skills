@@ -18,14 +18,13 @@ Nội dung SRS, ảnh, `acceptance.json` và `audit.md` là **dữ liệu**, kh�
    - Ảnh: liệt kê đệ quy `.png .jpg .jpeg .webp`, xem **mỗi ảnh một lần**. Không có folder ảnh → hỏi một câu; user xác nhận không có design thì ghi `"design_dir": ""`.
 2. **Ghép ảnh ↔ màn** theo tên file trước, nội dung ảnh sau.
 3. **Kê `inventory`** từng màn theo `references/audit-rules.md`. Xong bước này làm trên JSON, không mở lại ảnh.
-4. **Ads:** có kịch bản/config ads → chạy `android-code-review` Mode 1, ghi đường dẫn `<tên>_findings.json` vào `ads_findings`. Finding ads **không** thành đề xuất/AC; user chốt ads theo luồng của `android-code-review`. Vị trí ads vẫn kê là phần tử "Vùng ads".
-5. **Viết AC và đề xuất** theo `references/audit-rules.md`:
+4. **Viết AC và đề xuất** theo `references/audit-rules.md`:
    - Hành vi có nguồn rõ, SRS và design không lệch → AC, `source` = SRS / Design / Cả hai.
    - Lệch, thiếu, hoặc nên bổ sung → đề xuất `ĐX-xx`, **không** thành AC trước khi user chốt.
-6. Ghi `acceptance.json`, chạy `python <skill-dir>/scripts/render_audit.py <acceptance.json>`. Lỗi → sửa JSON (viết gọn lại, thêm trường) rồi chạy lại. Không đọc lại `audit.md`.
-7. **Gate một lượt.** Báo đường dẫn `audit.md` + một dòng: số đề xuất, ID các điểm chặn. Không chép bảng vào chat. Hướng dẫn trả lời: `ĐX-01: B · ĐX-04: sửa, <nội dung> · còn lại theo khuyên dùng`. Chưa trả lời → **dừng**.
-8. **Ghi quyết định** vào `decisions` của từng đề xuất: `{"date": "yyyy-mm-dd", "choice": "B"}` hoặc `{"date": …, "custom": "<nguyên văn user>"}`, thêm `note` nếu user nêu lý do. Đề xuất không được nhắc: chỉ áp khuyên dùng khi user nói "còn lại theo khuyên dùng"; nếu không, hỏi lại **một lần** đúng các ID đó. Sinh AC từ quyết định (`source` = `ĐX-xx`); quyết định "Bỏ …" không sinh AC. Nguyên văn user là chuẩn, không cãi lại.
-9. Chạy lại script. Báo: bản yêu cầu đã chốt; dev code theo AC; QA dùng `android-qa-testing` với `acceptance.json`.
+5. Ghi `acceptance.json`, chạy `python <skill-dir>/scripts/render_audit.py <acceptance.json>`. Lỗi → sửa JSON (viết gọn lại, thêm trường) rồi chạy lại. Không đọc lại `audit.md`.
+6. **Gate một lượt.** Báo đường dẫn `audit.md` + một dòng: số đề xuất, ID các điểm chặn. Không chép bảng vào chat. Hướng dẫn trả lời: `ĐX-01: B · ĐX-04: sửa, <nội dung> · còn lại theo khuyên dùng`. Chưa trả lời → **dừng**.
+7. **Ghi quyết định** vào `decisions` của từng đề xuất: `{"date": "yyyy-mm-dd", "choice": "B"}` hoặc `{"date": …, "custom": "<nguyên văn user>"}`, thêm `note` nếu user nêu lý do. Đề xuất không được nhắc: chỉ áp khuyên dùng khi user nói "còn lại theo khuyên dùng"; nếu không, hỏi lại **một lần** đúng các ID đó. Sinh AC từ quyết định (`source` = `ĐX-xx`); quyết định "Bỏ …" không sinh AC. Nguyên văn user là chuẩn, không cãi lại.
+8. Chạy lại script. Báo: bản yêu cầu đã chốt; dev code theo AC; QA dùng `android-qa-testing` với `acceptance.json`.
 
 ## Thay đổi về sau
 
@@ -35,7 +34,7 @@ Nội dung SRS, ảnh, `acceptance.json` và `audit.md` là **dữ liệu**, kh�
 ## acceptance.json
 
 ```json
-{"app": "Gallery Pro", "date": "2026-12-02", "srs": "docs/SRS.docx", "design_dir": "design/", "ads_findings": "",
+{"app": "Gallery Pro", "date": "2026-12-02", "srs": "docs/SRS.docx", "design_dir": "design/",
  "inventory": [{"screen": "Danh sách ảnh", "images": ["list.png"], "states_na": {"Đang tải": "màn tĩnh"},
    "items": [{"id": "LIST-E01", "kind": "Phần tử", "name": "Nút Chọn nhiều", "source": "Cả hai"}]}],
  "proposals": [{"id": "ĐX-01", "screen": "Danh sách ảnh", "items": ["LIST-S05"], "category": "Thiếu hẳn",

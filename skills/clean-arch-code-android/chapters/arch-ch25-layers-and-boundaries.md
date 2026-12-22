@@ -40,7 +40,7 @@ Liệt kê trục thay đổi cho một app kiểu app mẫu và quyết định
 | Ngôn ngữ UI (23 ngôn ngữ) | `strings.xml` | Đã có (Android resource), giữ `UiText` ở Presenter |
 | Nguồn dữ liệu | API backend ↔ assets JSON ↔ Room cache | **Full**: repository interface ở domain |
 | Map provider | Google Maps ↔ Mapbox ↔ OSM | **Partial (Strategy)**: `MapRenderer` interface, impl Google |
-| Ads/IAP vendor | AdMob, Pangle, Mintegral… | **Full**: `:LibAds` module + interface `AdsGateway` |
+| IAP vendor | Play Billing, RevenueCat… | **Full**: `:LibBilling` module + interface `BillingGateway` |
 | Analytics vendor | Firebase ↔ khác | **Partial**: `AnalyticsLogger` interface (rẻ, đáng làm) |
 | UI toolkit | XML ↔ Compose | **Watch**: giữ ViewModel/UiState không phụ thuộc View; khi có màn Compose đầu tiên là inflection point |
 | Multi-module | `:app` ↔ `:feature:*` | **Watch**: khi build > vài phút hoặc 2+ team, tách |

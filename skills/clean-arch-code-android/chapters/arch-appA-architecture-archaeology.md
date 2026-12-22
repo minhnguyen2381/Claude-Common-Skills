@@ -36,9 +36,9 @@ Hồi ký các dự án của Uncle Bob từ 1970 tới đầu thập niên 1990
 - **Viết framework tái dùng trước khi có ứng dụng dùng nó**.
 
 ## 🤖 Android mapping (chuyển thể, không có trong sách)
-- **SAC modem story = SDK ads/maps rải khắp app**: AdMob, Pangle hay Google Maps đổi API (major version) thì mọi Fragment gọi trực tiếp đều phải sửa. app mẫu gom ads vào `:LibAds` là đúng hướng; giữ API của `:LibAds` theo **ngôn ngữ sản phẩm** (`showInterstitialAt(Placement.AFTER_SEARCH)`) thay vì lộ class SDK.
+- **SAC modem story = SDK billing/maps rải khắp app**: Play Billing, RevenueCat hay Google Maps đổi API (major version) thì mọi Fragment gọi trực tiếp đều phải sửa. Gom billing vào `:LibBilling` là đúng hướng; giữ API của `:LibBilling` theo **ngôn ngữ sản phẩm** (`purchasePremium(Plan.YEARLY)`) thay vì lộ class SDK.
 - **Base project/template công ty** (ví dụ package `com.example.app` gợi ý một base dùng chung giữa nhiều app): bài học ETS áp dụng trực tiếp. Base class và util chỉ nên đưa vào "base" khi đã được **3–4 app thật** dùng; nếu không, base sẽ đầy thứ không vừa với app mới (đúng như framework 45K dòng đầu tiên).
-- **Externalized state machine ≈ Remote Config / navigation graph**: thay đổi flow (onboarding, vị trí ads) bằng cấu hình thay vì code, chính là OCP. Cần giữ logic diễn giải config ở một chỗ (một `ConfigProvider`) để không thành "modem control smeared everywhere".
+- **Externalized state machine ≈ Remote Config / navigation graph**: thay đổi flow (onboarding, vị trí paywall) bằng cấu hình thay vì code, chính là OCP. Cần giữ logic diễn giải config ở một chỗ (một `ConfigProvider`) để không thành "modem control smeared everywhere".
 
 ## Key Takeaways
 1. Cô lập phần cứng/SDK khỏi business rules (bài học SAC).

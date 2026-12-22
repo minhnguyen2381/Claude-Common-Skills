@@ -1,18 +1,18 @@
 package com.example.demo.home
 
-import com.example.demo.data.AdsRepository
+import com.example.demo.data.PromoRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
 data class HomeUiState(
-    val isNativeAdVisible: Boolean = true,
+    val isPromoVisible: Boolean = true,
     val reloadCount: Int = 0,
 )
 
 class HomeViewModel(
-    private val adsRepository: AdsRepository,
+    private val promoRepository: PromoRepository,
 ) {
     private val _uiState = MutableStateFlow(HomeUiState())
     val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
@@ -23,15 +23,15 @@ class HomeViewModel(
         hasNavigatedAway = true
     }
 
-    fun refreshNativeAdOnResume() {
+    fun refreshPromoOnResume() {
         if (!hasNavigatedAway) {
-            adsRepository.shouldShowHomeNativeAd(forceReload = false)
+            promoRepository.shouldShowHomePromo(forceReload = false)
             return
         }
-        val canShow = adsRepository.shouldShowHomeNativeAd(forceReload = true)
+        val canShow = promoRepository.shouldShowHomePromo(forceReload = true)
         _uiState.update { state ->
             state.copy(
-                isNativeAdVisible = canShow,
+                isPromoVisible = canShow,
                 reloadCount = state.reloadCount + 1,
             )
         }

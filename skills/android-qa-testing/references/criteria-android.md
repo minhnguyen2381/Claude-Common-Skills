@@ -30,7 +30,7 @@ Cột `method` là gợi ý. Bất kỳ TC nào cần máy thật hoặc cần u
 | Dark mode bật/tắt | Màu chữ/nền đủ tương phản, icon/ảnh không bị mất, không còn màu cứng sai | CLI |
 | Màn nhỏ (≤ 5") và tablet / landscape | Bố cục không vỡ, không có khoảng trống bất thường | CLI |
 | Notch / display cutout | Nội dung quan trọng không bị che | CLI |
-| Edge-to-edge (Android 15 bắt buộc) | Status bar / nav bar / gesture bar không che nội dung, nút, banner ads | CLI |
+| Edge-to-edge (Android 15 bắt buộc) | Status bar / nav bar / gesture bar không che nội dung, nút, thanh dưới | CLI |
 | Trạng thái empty / loading / error / retry | Mỗi trạng thái có UI riêng, nút Retry hoạt động | CLI |
 | Touch target | Vùng bấm ≥ 48dp, không bấm nhầm nút kề bên | CLI |
 | Bàn phím mở | Không che ô đang nhập hoặc nút submit; action Next/Done chuyển đúng | CLI |
@@ -77,22 +77,6 @@ Cột `method` là gợi ý. Bất kỳ TC nào cần máy thật hoặc cần u
 | Đổi ngôn ngữ / timezone / định dạng 12-24h hệ thống | App cập nhật text, ngày giờ hiển thị đúng | CLI |
 | Camera thật, vân tay, Bluetooth, NFC, cảm biến | Hoạt động đúng spec | Manual |
 
-## Ads×Android
-
-Áp dụng khi: màn có ads (kết hợp với checklist trong `ads/`).
-
-| Kiểm tra | Expected mẫu | method |
-|---|---|---|
-| Inter / Reward đang show → xoay màn | Ads không crash, đóng ads về đúng màn, đúng trạng thái | CLI |
-| Inter / Reward đang show → Home → quay lại | Không show ads chồng, không mất reward đã đạt | CLI |
-| Inter / Reward đang show → app bị kill | Mở lại không crash, không cộng reward sai | CLI |
-| Resume từ background có App Open | App Open không chồng lên inter đang show / màn IAP | CLI |
-| Vị trí ads | Không che nội dung chính, nút chính, nav bar / gesture bar | CLI |
-| User chuyển màn trước khi ads load xong | Ads không hiện ở màn sai, không crash, không leak | CLI |
-| Mua IAP xong (isPremium đổi true giữa phiên) | Toàn bộ ads ẩn ngay ở mọi màn, không còn khoảng trắng | Manual |
-| Offline | Vùng ads ẩn gọn, không để khoảng trắng / khung rỗng | CLI |
-| Click ads → mở Store/Browser → Back | Quay về đúng màn, ads không show lại ngay | CLI |
-
 ## Tích hợp
 
 Áp dụng khi: **bắt buộc ≥ 1 TC cho mỗi luồng chính** đi qua nhiều màn.
@@ -103,6 +87,6 @@ Cột `method` là gợi ý. Bất kỳ TC nào cần máy thật hoặc cần u
 | Dữ liệu tạo/sửa/xoá ở màn A | Màn B hiển thị cập nhật ngay, không cần restart | CLI |
 | Restart app (force stop → mở lại) | Dữ liệu đã lưu vẫn còn, cài đặt vẫn giữ | CLI |
 | Deeplink / notification mở màn sâu | Vào đúng màn, Back đi theo back stack hợp lý (không thoát app đột ngột) | CLI |
-| Ads + IAP + điều hướng phối hợp (ví dụ: mua Premium ở màn X → các màn khác hết ads) | Trạng thái đồng bộ trên mọi màn | Manual |
+| IAP + điều hướng phối hợp (ví dụ: mua Premium ở màn X → các màn khác mở khoá) | Trạng thái đồng bộ trên mọi màn | Manual |
 | Tính năng dùng chung tài nguyên (DB, file, service, share sang app khác) | Không xung đột, không mất dữ liệu | CLI |
 | Thanh toán IAP thật, đăng nhập tài khoản thật, OTP | Đúng spec | Manual |

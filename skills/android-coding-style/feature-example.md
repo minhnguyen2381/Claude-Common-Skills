@@ -513,7 +513,7 @@ class BookmarkAdapter :
 }
 ```
 
-For mixed row types (content + ads/header), use a `sealed class XxxItem { data class Content(..); data class Ads(..) }`, `BaseListAdapter<XxxItem, ViewBinding>`, `getItemViewType` with `ITEM_VIEW_TYPE_*` constants, and `when (binding) { is LayoutItemXBinding -> … }` in `bindView`.
+For mixed row types (content + section header), use a `sealed class XxxItem { data class Content(..); data class Header(..) }`, `BaseListAdapter<XxxItem, ViewBinding>`, `getItemViewType` with `ITEM_VIEW_TYPE_*` constants, and `when (binding) { is LayoutItemXBinding -> … }` in `bindView`.
 
 ## feature/bookmarks/dialog/ConfirmDeleteBookmarkDialog.kt
 

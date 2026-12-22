@@ -10,7 +10,7 @@
 ```
 ┌──────────────── Frameworks & Drivers ─────────────────┐
 │ Fragment/XML/Adapter · Room DB · Retrofit · Maps SDK  │
-│ Firebase · Ads SDK · Koin modules · Application (Main)│
+│ Firebase · Billing · Koin modules · Application (Main)│
 │  ┌──────────── Interface Adapters ─────────────────┐  │
 │  │ ViewModel (Controller+Presenter) · UiState/UI   │  │
 │  │ Model · toPresentation() · RepositoryImpl ·     │  │
@@ -60,7 +60,7 @@ Cách này **hét use case** (arch-ch21). Cưỡng chế Dependency Rule bằng 
 :core:domain-common   Coordinates, AppError, Result
 :core:ui              BaseFragment, BaseViewModel, extensions, designsystem
 :core:network         OkHttp/Retrofit factory, interceptors
-:LibAds  :permissionx
+:LibBilling  :permissionx
 ```
 Gradle **cấm vòng** (ADP), `internal` chặn import impl (arch-ch14/34).
 

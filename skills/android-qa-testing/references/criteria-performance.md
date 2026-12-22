@@ -11,7 +11,7 @@ Màn có **ít nhất 1** dấu hiệu sau:
 - Animation, Lottie, transition phức tạp
 - Xử lý nền khi mở màn: đọc DB, quét file, gọi nhiều API
 - Màn đầu tiên khi khởi động (splash, home)
-- Nhiều native ads trong list
+- Nhiều video / view nặng trong list
 
 ## Chỉ số & ngưỡng mặc định
 

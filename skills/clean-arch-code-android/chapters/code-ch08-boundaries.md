@@ -39,12 +39,12 @@ public class Sensors {
 - **What it demonstrates**: giấu boundary interface, chỉ lộ đúng thao tác app cần.
 
 ## 🤖 Android mapping (chuyển thể, không có trong sách)
-- **Bọc SDK bên thứ ba** (app mẫu có rất nhiều: Google Maps/Places, Firebase, ExoPlayer/Media3, YouTube player, Glide, BlurView, libphonenumber, ads SDK):
+- **Bọc SDK bên thứ ba** (app mẫu có rất nhiều: Google Maps/Places, Firebase, ExoPlayer/Media3, YouTube player, Glide, BlurView, libphonenumber, billing SDK):
 | SDK | Wrapper/Adapter trong app | Lợi ích |
 |---|---|---|
 | libphonenumber `PhoneNumberUtil` | `PhoneNumberParser` interface + `LibPhoneNumberParser` | Use case test được; đổi lib dễ |
 | Firebase Analytics | `AnalyticsLogger.log(Event)` | Đổi vendor; fake trong test |
-| Firebase Remote Config | `ConfigProvider.adsInterval()` | Không rải key string |
+| Firebase Remote Config | `ConfigProvider.paywallInterval()` | Không rải key string |
 | Glide | `ImageView.loadImage()` extension (app mẫu ✅) | Một chỗ đổi sang Coil |
 | BlurView | `setupGlassEffect()` (app mẫu ✅) | Một chỗ |
 | Media3/YouTube player | `VideoPlayer` interface theo nhu cầu màn Watch | Thay player theo loại stream |

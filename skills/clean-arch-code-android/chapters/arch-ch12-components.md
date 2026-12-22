@@ -34,8 +34,8 @@
 | Plugin load lúc runtime | **Dynamic Feature Module**, hoặc module được Koin "cắm" vào lúc `startKoin` |
 | Murphy's law | Build time của `:app` tăng theo số file; **incremental build** chỉ hiệu quả khi tách module |
 
-- app mẫu hiện có 3 component: `:app`, `:LibAds`, `:permissionx`. `:LibAds` là ví dụ tốt về component tái sử dụng được giữa nhiều app của công ty.
-- Khi `:app` vượt khoảng vài trăm file (app mẫu đang có ~330 file Kotlin), cân nhắc tách `:core:domain` (JVM thuần), `:core:data`, `:feature:liveCamera`… để vừa build song song vừa giữ ranh giới bằng compiler.
+- App mẫu có 3 component: `:app`, `:LibBilling`, `:permissionx`. `:LibBilling` là ví dụ tốt về component tái sử dụng được giữa nhiều app.
+- Khi `:app` vượt khoảng vài trăm file (ví dụ ~300 file Kotlin), cân nhắc tách `:core:domain` (JVM thuần), `:core:data`, `:feature:liveCamera`… để vừa build song song vừa giữ ranh giới bằng compiler.
 
 ## Key Takeaways
 1. Component = đơn vị deploy, kể cả khi cuối cùng mọi thứ gộp thành một APK.

@@ -17,7 +17,7 @@ Applies to new Kotlin code and to code you are asked to review or refactor. Java
 |---|---|---|
 | Class / interface / object | `UpperCamelCase`, noun + concrete responsibility | `InvoiceCalculator`, `UserRepository` |
 | Function | `lowerCamelCase`, verb + object; add a meaningful condition | `filterTimestampsAtOrAfter` |
-| Boolean | Affirmative question / state | `isLoading`, `hasPermission`, `canShowAds` |
+| Boolean | Affirmative question / state | `isLoading`, `hasPermission`, `canExtendPlayTime` |
 | Parameter / property | Business meaning; plural for collections | `orders`, `retryCount`, `timeoutMillis` |
 | Compile-time constant | `UPPER_SNAKE_CASE` | `MAX_RETRY_COUNT` |
 | File with one main class | Matches the class name | `InvoiceCalculator.kt` |
@@ -47,8 +47,8 @@ These apply to ordinary functions; framework-required names and `@Composable` co
 | Assign displayed info once (in `initView`) | `set<Subject>Info` | `setUserProfileInfo(profile)` |
 | Render displayed data from state (FragmentEx) | `update<Subject>Info` | `updateOrderSummaryInfo(order)`, `updateCountdownInfo(secondsLeft)` |
 | Render visibility / enabled / UI state | `update<Subject>State`, `update<Subject>UiState` | `updateMenuPanelState(isVisible)`, `updateContentState(contentState)`, `updateSelectedGamesUiState(uiState)` |
-| Private binding helper split out of a render function | `bind<Subject>Content` | `bindPlayTimeGateAdsContent(limitMinutes)` |
-| Click handler wiring (FragmentEx) | `<area><Action>Event()` | `menuResetEvent()`, `playTimeGateWatchAdEvent()`, `backEvent()` |
+| Private binding helper split out of a render function | `bind<Subject>Content` | `bindPlayTimeGateExtendContent(limitMinutes)` |
+| Click handler wiring (FragmentEx) | `<area><Action>Event()` | `menuResetEvent()`, `playTimeGateExtendEvent()`, `backEvent()` |
 | ViewModel action | verb + object + purpose/condition when needed | `refreshOrdersByCustomerId(customerId)`, `submitPasswordResetRequest(email)` |
 
 - Functions that **show** a Dialog/BottomSheet start with `show` and end with the UI type. The middle names the content or purpose; avoid `showDialog()` when it is unclear which dialog. A function that only creates an instance names the creation (`newInstance`, `createXxxDialog`), never `show`.
