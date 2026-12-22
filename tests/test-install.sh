@@ -162,5 +162,16 @@ run --tools claude --scope project --target "$P" --dry-run
 ok "dry-run không ghi" '[ ! -e "$P/.claude/agents" ]'
 ok "dry-run có báo" 'grep -q "\[dry-run\] agents  ->" "$OUT"'
 
+CASE=same_name_skill_reported; new_env
+mkdir -p "$P/.claude/skills/docx"; echo mine >"$P/.claude/skills/docx/SKILL.md"
+run --tools claude --scope project --target "$P" --dry-run
+ok "dry-run báo skill sẽ bị thay" 'grep -Fq "[dry-run] replaced -> $P/.claude/skills/docx" "$OUT"'
+ok "dry-run không đụng skill" '[ "$(cat "$P/.claude/skills/docx/SKILL.md")" = mine ]'
+run --tools claude --scope project --target "$P"
+ok "báo đúng 1 skill bị thay" '[ "$(grep -c "replaced ->" "$OUT")" -eq 1 ]'
+mkdir "$P/.claude/skills/docx/__pycache__"; echo x >"$P/.claude/skills/docx/__pycache__/a.pyc"
+run --tools claude --scope project --target "$P"
+ok "cài lại bản giống hệt thì không báo" '! grep -q "replaced ->" "$OUT"'
+
 echo "PASS=$PASS FAIL=$FAIL"
 [ "$FAIL" -eq 0 ]

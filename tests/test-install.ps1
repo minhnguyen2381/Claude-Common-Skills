@@ -230,5 +230,18 @@ Invoke-Installer $E "-Tools claude -Scope project -TargetPath `"$($E.Proj)`" -Dr
 Assert-True $E 'dry-run không ghi' { -not (Test-Path -LiteralPath (Join-Path $E.Proj '.claude\agents')) }
 Assert-True $E 'dry-run có báo' { $E.Out.Contains('[dry-run] agents  ->') }
 
+$script:Case = 'same_name_skill_reported'; $E = New-TestEnv
+$docx = Join-Path $E.Proj '.claude\skills\docx'; New-Item -ItemType Directory -Force -Path $docx | Out-Null
+[IO.File]::WriteAllText((Join-Path $docx 'SKILL.md'), 'mine')
+Invoke-Installer $E "-Tools claude -Scope project -TargetPath `"$($E.Proj)`" -DryRun"
+Assert-True $E 'dry-run báo skill sẽ bị thay' { $E.Out.Contains("[dry-run] replaced -> $docx") }
+Assert-True $E 'dry-run không đụng skill' { [IO.File]::ReadAllText((Join-Path $docx 'SKILL.md')) -eq 'mine' }
+Invoke-Installer $E "-Tools claude -Scope project -TargetPath `"$($E.Proj)`""
+Assert-True $E 'báo đúng 1 skill bị thay' { [regex]::Matches($E.Out, 'replaced ->').Count -eq 1 }
+New-Item -ItemType Directory -Force -Path (Join-Path $docx '__pycache__') | Out-Null
+[IO.File]::WriteAllText((Join-Path $docx '__pycache__\a.pyc'), 'x')
+Invoke-Installer $E "-Tools claude -Scope project -TargetPath `"$($E.Proj)`""
+Assert-True $E 'cài lại bản giống hệt thì không báo' { $E.Rc -eq 0 -and -not $E.Out.Contains('replaced ->') }
+
 Write-Output "PASS=$script:Pass FAIL=$script:Fail"
 if ($script:Fail -gt 0) { exit 1 } else { exit 0 }

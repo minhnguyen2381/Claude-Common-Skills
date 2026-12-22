@@ -130,7 +130,7 @@ Mã thoát: `0` = thành công; `2` = sai hoặc thiếu tham số, chưa ghi g�
 
 - Rule được ghi trong một khối giữa `<!-- BEGIN common-skills … -->` và `<!-- END common-skills -->`. Nội dung bạn tự viết trong `CLAUDE.md` / `AGENTS.md` được giữ nguyên, và chạy lại không bị nhân đôi khối rule.
 - Mỗi lần cài, 22 thư mục skill của bộ được thay mới hoàn toàn. Các skill khác của bạn không bị đụng tới.
-- Skill đã gộp vào skill khác (hiện chỉ có `kotlin-naming-kdoc`) bị xoá để không hiện 2 lần. Skill ở nơi cài **trùng tên** với một skill trong bộ này sẽ bị thay bằng bản của bộ.
+- Skill đã gộp vào skill khác (hiện chỉ có `kotlin-naming-kdoc`) bị xoá để không hiện 2 lần. Skill ở nơi cài **trùng tên** với một skill trong bộ này sẽ bị thay bằng bản của bộ, không có bản sao lưu; script in `replaced -> …` cho từng skill như vậy, chạy với `--dry-run` / `-DryRun` để xem trước.
 - Chọn Claude Code thì bộ cài còn chép 3 subagent `skill-*.md` vào `.claude/agents/` (Project) hoặc `~/.claude/agents/` (Global), chép đè đúng 3 file đó và không đụng agent khác của bạn.
 - Bộ cài **không** sửa `.gitignore`. Cài theo Project thì nên commit các file mới để cả team dùng chung.
 

@@ -43,6 +43,7 @@ REQUIRED_MARKERS=(
   "graphify update ."
   "BEGIN common-skills"
   "graphify-out/"
+  "replaced ->"
   "ktfmt-format hook"
   "hooks/ktfmt-format/install_hook.py"
   "dl.google.com/android/cli"

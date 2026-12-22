@@ -299,11 +299,12 @@ inspect_scope_tool() {
   INS_AGENTS_DIR=""
   INS_MISSING_AGENTS=""
 
-  local present=0 missing_list="" sk old
+  local present=0 own=0 missing_list="" sk old
   if [ -d "$INS_SKILLS_DIR" ]; then
     for sk in "${EXPECTED_SKILLS[@]}"; do
       if [ -s "$INS_SKILLS_DIR/$sk/SKILL.md" ]; then
         present=$((present + 1))
+        case "$sk" in android-*) own=1 ;; esac
       else
         missing_list="${missing_list:+$missing_list, }$sk"
       fi
@@ -320,7 +321,8 @@ inspect_scope_tool() {
   fi
 
   local skills_state="incomplete"
-  if [ "$present" -eq 0 ] && [ -z "$INS_LEFTOVER_OLD" ]; then
+  # Tên như docx, pdf dễ trùng skill riêng của người dùng: không có skill android-* nào thì coi như chưa cài bộ này.
+  if [ "$own" -eq 0 ] && [ -z "$INS_LEFTOVER_OLD" ]; then
     skills_state="none"
   elif [ "$present" -eq "${#EXPECTED_SKILLS[@]}" ] && [ -z "$INS_LEFTOVER_OLD" ]; then
     skills_state="ok"

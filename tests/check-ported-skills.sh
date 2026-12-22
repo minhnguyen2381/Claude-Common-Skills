@@ -62,6 +62,7 @@ fi
 
 # 4. Nội dung lõi
 S=skills/self-evolve/SKILL.md
+grep -Fq "khối \`common-skills\`" "$ROOT/$S" || err "$S phải nêu cách nhận ra skill của bộ (khối common-skills)"
 if [ -f "$S" ]; then
   for kw in 'Future trigger' 'Changed action' 'Evidence' 'Scope' 'Novel delta' 'BEGIN learned-rules' 'END learned-rules' 'END common-skills' '.agents/learnings/' 'discard' 'pending' 'propose'; do
     grep -qF -- "$kw" "$S" || err "$S thiếu '$kw'"

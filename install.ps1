@@ -151,6 +151,16 @@ function Get-RuleFile([string]$Key) {
 
 #region Ghi file
 
+# Danh sách "đường dẫn tương đối + SHA-256" của mọi file trong thư mục, bỏ __pycache__.
+function Get-DirFingerprint([string]$Dir) {
+    $root = (Get-Item -LiteralPath $Dir -Force).FullName
+    $sha = [Security.Cryptography.SHA256]::Create()
+    $lines = Get-ChildItem -LiteralPath $root -Recurse -File -Force |
+        Where-Object { $_.FullName -notmatch '\\__pycache__\\' } |
+        ForEach-Object { $_.FullName.Substring($root.Length) + ' ' + [BitConverter]::ToString($sha.ComputeHash([IO.File]::ReadAllBytes($_.FullName))) }
+    ($lines | Sort-Object) -join "`n"
+}
+
 function Install-Skills([string]$Dest) {
     $prefix = if ($DryRun) { '[dry-run] ' } else { '' }
     foreach ($old in $OldNames) {
@@ -160,13 +170,16 @@ function Install-Skills([string]$Dest) {
             Write-Line "${prefix}removed -> $oldDir"
         }
     }
-    if (-not $DryRun) {
-        New-Item -ItemType Directory -Force -Path $Dest | Out-Null
-        foreach ($src in Get-ChildItem -LiteralPath $SkillsSrc -Directory) {
-            $target = Join-Path $Dest $src.Name
-            if (Test-Path -LiteralPath $target) { Remove-Item -LiteralPath $target -Recurse -Force }
-            Copy-Item -LiteralPath $src.FullName -Destination $target -Recurse
+    if (-not $DryRun) { New-Item -ItemType Directory -Force -Path $Dest | Out-Null }
+    foreach ($src in Get-ChildItem -LiteralPath $SkillsSrc -Directory) {
+        $target = Join-Path $Dest $src.Name
+        $exists = Test-Path -LiteralPath $target
+        if ($exists -and (Get-DirFingerprint $src.FullName) -ne (Get-DirFingerprint $target)) {
+            Write-Line "${prefix}replaced -> $target"
         }
+        if ($DryRun) { continue }
+        if ($exists) { Remove-Item -LiteralPath $target -Recurse -Force }
+        Copy-Item -LiteralPath $src.FullName -Destination $target -Recurse
     }
     Write-Line "${prefix}skills  -> $Dest"
 }

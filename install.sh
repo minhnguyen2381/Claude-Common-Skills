@@ -199,14 +199,16 @@ install_skills() {
       echo "${prefix}removed -> $dest/$old"
     fi
   done
-  if [ "$DRY_RUN" = 0 ]; then
-    mkdir -p "$dest"
-    for src in "$SKILLS_SRC"/*/; do
-      name="$(basename "$src")"
-      rm -rf "${dest:?}/$name"
-      cp -R "${src%/}" "$dest/$name"
-    done
-  fi
+  [ "$DRY_RUN" = 1 ] || mkdir -p "$dest"
+  for src in "$SKILLS_SRC"/*/; do
+    name="$(basename "$src")"
+    if [ -e "$dest/$name" ] && ! diff -rq -x __pycache__ "${src%/}" "$dest/$name" >/dev/null 2>&1; then
+      echo "${prefix}replaced -> $dest/$name"
+    fi
+    [ "$DRY_RUN" = 1 ] && continue
+    rm -rf "${dest:?}/$name"
+    cp -R "${src%/}" "$dest/$name"
+  done
   echo "${prefix}skills  -> $dest"
 }
 

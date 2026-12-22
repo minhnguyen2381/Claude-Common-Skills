@@ -186,7 +186,7 @@ class AnalyticsTracker(private val firebase: FirebaseAnalytics, private val apps
 ```kotlin
 private val interpreter by lazy { Interpreter(loadModelFile()) }  // virtual proxy: chỉ load model khi dùng
 class HomeFragment : Fragment() { private val billing: BillingManager by inject() } // Koin: lazy injection
-class PremiumGuard(private val inner: Exporter, private val billing: Billing) : Exporter by inner {
+class PremiumGuard(private val inner: Exporter, private val billing: BillingManager) : Exporter by inner {
     override fun exportHd(file: File) { check(billing.isPremium) { "Premium only" }; inner.exportHd(file) }
 } // protection proxy
 ```

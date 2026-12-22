@@ -75,11 +75,13 @@ bash <thư-mục-tạm>/Claude-Common-Skills/install.sh --tools <giá-trị> --s
 
 Chọn Global thì bỏ `-TargetPath` / `--target`. Ví dụ: `& "<thư-mục-tạm>\Claude-Common-Skills\install.cmd" -Tools claude,cursor -Scope global`.
 
+**Skill trùng tên:** bộ này có các tên phổ biến như `docx`, `pdf`, `git-workflow`. Skill cùng tên ở nơi cài sẽ bị thay hẳn, không có bản sao lưu. Vì vậy chạy lệnh trên với `-DryRun` / `--dry-run` trước; nếu có dòng `replaced ->`, đưa danh sách cho người dùng và **chờ đồng ý** rồi mới chạy thật (khi cập nhật bản cũ của bộ này thì các dòng đó là bình thường).
+
 Mã thoát `1` (lỗi không lường trước, kèm thông báo tiếng Anh) nghĩa là có thể đã ghi được một phần. Báo nguyên văn lỗi cho người dùng, rồi chạy lại cùng lệnh sau khi đã xử lý xong nguyên nhân.
 
 ## Bước 5: Báo kết quả cho người dùng
 
-- Đưa người dùng xem phần tóm tắt script in ra: các dòng `skills ->`, `agents ->` (chỉ khi chọn Claude Code, ghi vào `.claude/agents/`), `rule ->`, `removed ->`.
+- Đưa người dùng xem phần tóm tắt script in ra: các dòng `skills ->`, `agents ->` (chỉ khi chọn Claude Code, ghi vào `.claude/agents/`), `rule ->`, `removed ->`, `replaced ->`.
 - **Có Cursor và chọn Global:** Cursor không có file rule toàn cục. Đưa người dùng đoạn rule script in ra giữa hai dòng `----`, kèm hướng dẫn: *Mở Cursor Settings → Rules → User Rules → dán đoạn này vào*.
 - Nhắc người dùng **mở lại tool** (hoặc mở phiên chat mới) để tool nạp skill và rule mới.
 - Nếu chọn Project, gợi ý commit các file mới tạo (`.claude/`, `.agents/`, `.grok/`, `AGENTS.md`, `CLAUDE.md`) để cả team dùng chung.

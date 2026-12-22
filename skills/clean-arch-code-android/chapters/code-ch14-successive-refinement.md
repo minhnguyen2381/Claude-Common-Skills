@@ -65,7 +65,7 @@ class DeepLinkRouter(handlers: List<DeepLinkHandler>) {
     fun route(uri: Uri): Destination? = byHost[uri.host]?.parse(uri)
 }
 ```
-- **Incrementalism với Android Studio**: dùng refactor tự động (Extract Function/Class, Move, Inline, Change Signature), chạy `testDebugUnitTest` sau **mỗi** bước; commit nhỏ. Dự án nên có quy tắc "impact analysis before edit" (ví dụ `graphify explain` / `graphify path`), nên kết hợp: kiểm tra impact rồi đi từng bước nhỏ.
+- **Incrementalism với Android Studio**: dùng refactor tự động (Extract Function/Class, Move, Inline, Change Signature), chạy `testDebugUnitTest` sau **mỗi** bước; commit nhỏ. Nếu dự án có quy tắc "impact analysis before edit" (ví dụ `graphify explain` / `graphify path`) thì kết hợp: kiểm tra impact rồi đi từng bước nhỏ.
 - **Acceptance + unit**: unit test ViewModel/UseCase cộng một vài test UI (Espresso/Compose test) cho flow quan trọng, để bắt hành vi mà unit test không thấy.
 
 ## Key Takeaways

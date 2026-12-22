@@ -1,4 +1,4 @@
-﻿# Test cho check.ps1 / check.cmd. Cùng 16 case với tests/test-check.sh.
+﻿# Test cho check.ps1 / check.cmd. Cùng 17 case với tests/test-check.sh.
 # Chạy: powershell -NoProfile -ExecutionPolicy Bypass -File tests\test-check.ps1
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
@@ -183,6 +183,15 @@ New-Item -ItemType Directory -Force -Path $copy | Out-Null
 Copy-Item -LiteralPath (Join-Path $Repo 'skills'), (Join-Path $Repo 'rules'), $CheckPs1 -Destination $copy -Recurse
 Invoke-Script $E (Join-Path $copy 'check.ps1') "-Mode all -Tools claude -TargetPath `"$($E.Proj)`" -NoFetch"
 Assert-True $E 'không lỗi thời vì agent' { $E.Rc -eq 0 }
+
+# 17. unrelated_same_name_skill: skill trùng tên của người dùng không phải là bản cài dở
+$script:Case = 'unrelated_same_name_skill'; $E = New-TestEnv
+Invoke-Script $E $InstallPs1 "-Tools claude -Scope project -TargetPath `"$($E.Proj)`""
+New-Item -ItemType Directory -Force -Path "$($E.Home)\.claude\skills\docx" | Out-Null
+[IO.File]::WriteAllText("$($E.Home)\.claude\skills\docx\SKILL.md", 'mine')
+Invoke-Script $E $CheckPs1 "-Mode all -Tools claude -TargetPath `"$($E.Proj)`" -NoFetch"
+Assert-True $E 'exit 0' { $E.Rc -eq 0 }
+Assert-True $E 'không báo BROKEN' { -not $E.Out.Contains('[BROKEN]') }
 
 Write-Output "PASS=$script:Pass FAIL=$script:Fail"
 if ($script:Fail -gt 0) { exit 1 } else { exit 0 }

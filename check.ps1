@@ -183,7 +183,9 @@ function Inspect-ScopeTool([string]$ToolKey, [string]$Scope, [string[]]$Expected
         foreach ($sk in $ExpectedSkills) { $missing.Add($sk) }
     }
 
-    $skillsState = if ($present.Count -eq 0 -and $leftoverOld.Count -eq 0) {
+    # Tên như docx, pdf dễ trùng skill riêng của người dùng: không có skill android-* nào thì coi như chưa cài bộ này.
+    $ownCount = @($present | Where-Object { $_ -like 'android-*' }).Count
+    $skillsState = if ($ownCount -eq 0 -and $leftoverOld.Count -eq 0) {
         'none'
     } elseif ($present.Count -eq $ExpectedSkills.Count -and $leftoverOld.Count -eq 0) {
         'ok'

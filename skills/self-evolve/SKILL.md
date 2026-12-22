@@ -94,7 +94,7 @@ Không hỏi trước kiểu "bạn có muốn chạy self-evolve không?". Kh�
 |---|---|
 | Quy ước / sở thích của repo | Khối `Learned rules` trong `AGENTS.md` (hoặc `CLAUDE.md` nếu repo dùng file đó) |
 | Cách một skill đang dùng nên hoạt động | Nguồn gốc của skill đó |
-| Skill của bộ Common Skills khi đang làm ở dự án app | Báo rõ thay đổi thuộc repo nguồn của bộ; **không** sửa bản copy đã cài trong dự án (lần chạy `install.*` tới sẽ ghi đè) |
+| Skill do bộ cài ghi, khi đang làm ở dự án app (`CLAUDE.md`/`AGENTS.md` có khối `common-skills`, skill nằm cùng thư mục với `android-coding-style`) | Báo rõ thay đổi thuộc repo nguồn của bộ; **không** sửa bản copy đã cài trong dự án (lần chạy `install.*` tới sẽ ghi đè) |
 
 **Khối Learned rules:** đặt **bên dưới** `<!-- END common-skills -->`, không bao giờ chèn vào giữa khối do bộ cài quản lý.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Test cho check.sh. Cùng 16 case với tests/test-check.ps1.
+# Test cho check.sh. Cùng 17 case với tests/test-check.ps1.
 set -u
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 INSTALL="$REPO/install.sh"
@@ -133,6 +133,14 @@ run_install --tools claude --scope project --target "$P"
 mkdir "$T/repo-copy"; cp -R "$REPO/skills" "$REPO/rules" "$REPO/check.sh" "$T/repo-copy/"
 bash "$T/repo-copy/check.sh" --mode all --tools claude --target "$P" --no-fetch >"$OUT" 2>"$ERR" </dev/null; RC=$?
 ok "không lỗi thời vì agent" '[ "$RC" -eq 0 ]'
+
+# 17. unrelated_same_name_skill: skill trùng tên của người dùng không phải là bản cài dở
+CASE=unrelated_same_name_skill; new_env
+run_install --tools claude --scope project --target "$P"
+mkdir -p "$HOME/.claude/skills/docx"; echo mine >"$HOME/.claude/skills/docx/SKILL.md"
+run_check --mode all --tools claude --target "$P" --no-fetch
+ok "exit 0" '[ "$RC" -eq 0 ]'
+ok "không báo BROKEN" '! grep -q "\[BROKEN\]" "$OUT"'
 
 echo "PASS=$PASS FAIL=$FAIL"
 [ "$FAIL" -eq 0 ]
