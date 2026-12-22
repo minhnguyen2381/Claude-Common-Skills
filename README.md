@@ -6,7 +6,7 @@ Bộ skill dùng chung cho các AI agent lập trình: **Claude Code, Codex, Ant
 
 Bộ cài làm 2 việc:
 
-1. Cài 13 skill bên dưới vào đúng thư mục của từng tool.
+1. Cài 22 skill bên dưới vào đúng thư mục của từng tool.
 2. Ghi một **rule bắt buộc**: với mọi task trên dự án **Android & Jetpack Compose Multiplatform**, agent phải nạp và làm theo skill `android-coding-style` (tự động bỏ qua ở loại dự án khác).
 
 | Skill | Dùng khi |
@@ -15,14 +15,24 @@ Bộ cài làm 2 việc:
 | `android-code-review` | Review code Android (commit, branch, PR hoặc thay đổi chưa commit) |
 | `android-yagni-kiss-dry-review` | Review nhanh, chỉ soi YAGNI / KISS / DRY |
 | `clean-arch-code-android` | Tra cứu Clean Architecture / Clean Code áp dụng cho Android |
+| `android-kotlin-design-patterns` | Chọn, viết, review hoặc giải thích design pattern GoF trong Kotlin/Android |
 | `android-qa-testing` | Viết test case QA từ SRS (hoặc `acceptance.json` nếu có), xuất `.xlsx`, chạy thử trên emulator |
 | `android-requirement-audit` | Audit SRS + ảnh design (chỉ chạy khi được gọi): đề xuất có phương án/ưu nhược, chốt tiêu chí nghiệm thu (`acceptance.json`) |
+| `estimating-from-requirement-doc` | Ước lượng công việc, lập kế hoạch và checklist task từ tài liệu yêu cầu (`.docx`, `.xlsx`, `.md`) |
 | `implement-firebase-tracking` | Thêm Firebase event tracking cho màn hình hoặc tính năng |
 | `git-commit-multi-mission-push` | Tách thay đổi thành nhiều commit theo từng nhiệm vụ rồi push |
+| `git-workflow` | Chiến lược nhánh, Conventional Commits, tạo / review / merge PR |
 | `debug-with-log` | Debug bug Android/CMP bằng log: đặt log theo giả thuyết, chờ log, phân tích root cause, fix, dọn log (gọi khi cần) |
 | `expert-consultation` | Tham vấn 1–3 advisor chỉ-đọc khi debug/điều tra bế tắc hoặc bằng chứng mâu thuẫn |
 | `self-evolve` | Ghi bài học vào `.agents/learnings/`, đề xuất cập nhật rule/skill khi được duyệt (mọi dự án) |
 | `skill-inspector` | Thẩm định an toàn skill bên thứ 3 trước khi cài (NVIDIA SkillSpector + review mã nguồn) |
+| `skill-creator` | Tạo skill mới hoặc cập nhật skill đang có |
+| `docx` | Tạo, sửa, đọc file Word (`.docx`), gồm tracked changes và comment |
+| `pdf` | Đọc, tạo, gộp/tách PDF, điền form PDF |
+| `pptx` | Tạo, sửa, đọc bài trình chiếu PowerPoint (`.pptx`) |
+| `xlsx` | Tạo, sửa, phân tích bảng tính Excel (`.xlsx`), công thức, biểu đồ |
+| `github-academic-report` | Sinh báo cáo học thuật và slide từ một dự án phần mềm (repo GitHub) |
+| `tu-hoc-thoi-dai-ai` | Tra cứu, áp dụng sách "Tự học trong thời đại AI" (Nguyễn Quốc Trình) |
 
 Có 2 cách cài. Cách nào cũng hỏi đúng 2 bước: **cài cho tool nào** (chọn nhiều), rồi **cài Global hay Project**.
 
@@ -119,7 +129,7 @@ Mã thoát: `0` = thành công; `2` = sai hoặc thiếu tham số, chưa ghi g�
 | Grok Build | `.grok/skills/` | `~/.grok/skills/` | `AGENTS.md` | `~/.grok/AGENTS.md` |
 
 - Rule được ghi trong một khối giữa `<!-- BEGIN common-skills … -->` và `<!-- END common-skills -->`. Nội dung bạn tự viết trong `CLAUDE.md` / `AGENTS.md` được giữ nguyên, và chạy lại không bị nhân đôi khối rule.
-- Mỗi lần cài, 12 thư mục skill được thay mới hoàn toàn. Các skill khác của bạn không bị đụng tới.
+- Mỗi lần cài, 22 thư mục skill của bộ được thay mới hoàn toàn. Các skill khác của bạn không bị đụng tới.
 - Skill đã gộp vào skill khác (hiện chỉ có `kotlin-naming-kdoc`) bị xoá để không hiện 2 lần. Skill ở nơi cài **trùng tên** với một skill trong bộ này sẽ bị thay bằng bản của bộ.
 - Chọn Claude Code thì bộ cài còn chép 3 subagent `skill-*.md` vào `.claude/agents/` (Project) hoặc `~/.claude/agents/` (Global), chép đè đúng 3 file đó và không đụng agent khác của bạn.
 - Bộ cài **không** sửa `.gitignore`. Cài theo Project thì nên commit các file mới để cả team dùng chung.

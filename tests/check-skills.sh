@@ -18,6 +18,7 @@ for dir in "$SKILLS"/*/; do
   name=$(basename "$dir")
   fm=$(sed -n 's/^name:[[:space:]]*//p' "$dir/SKILL.md" 2>/dev/null | head -1 | tr -d '\r')
   [ "$fm" = "$name" ] || err "$name/SKILL.md có name: '$fm'"
+  grep -Fq "| \`$name\` |" "$ROOT/README.md" || err "README.md thiếu dòng bảng cho $name"
 done
 
 RB="$SKILLS/android-qa-testing/references/phase2-cli-runbook.md"
